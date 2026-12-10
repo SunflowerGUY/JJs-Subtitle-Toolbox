@@ -89,7 +89,8 @@ The Toolbox is released under the **MIT License**: free to use, modify and distr
 
 ## Credits
 
-**Developed by Adrian Newington**, **JELLY-JAZZ SOFTWARE**. Copyright © 2026, released under the [MIT License](LICENSE).
+**Developed by Adrian Newington**, **JELLY-JAZZ SOFTWARE**. Copyright © 2026, released under the [MIT License](LICENSE). | **Coding by [Claude.ai](https://claude.ai)**
+
 GitHub: [github.com/SunflowerGUY/JJs-Subtitle-Toolbox](https://github.com/SunflowerGUY/JJs-Subtitle-Toolbox) · Online help: [sunflowerguy.github.io/JJs-Subtitle-Toolbox](https://sunflowerguy.github.io/JJs-Subtitle-Toolbox/)
 
 Built with Python, CustomTkinter, Pillow, NumPy, pysubs2, OpenAI Whisper and FFmpeg. Part of the same family as [**JJ's Little Freddy Video Editor**](https://github.com/SunflowerGUY/JJs-Little-Freddy-Video-Editor).
