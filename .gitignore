@@ -1,0 +1,47 @@
+# Built programs and release zips: these go on the GitHub Releases page, not in the repo
+dist/
+build/
+RELEASES/
+*.exe
+*.zip
+*.msi
+__pycache__/
+*.pyc
+
+# Your own settings and logs (they hold real film paths)
+settings.json
+*_settings.json
+Problem Report Logs/
+Recovery/
+
+# Test data, scratch work and handovers
+ARCHIVE/
+DRIFT TESTING/
+TEST VIDEO/
+FAKE MOVIE SCENES/
+BLACK BAND TEST/
+WHISPER COMPARE/
+Whisper Pack/
+SUB SEARCHER/
+Cross-check scripts (30 Oct 2026)/
+Saved from old dist folders/
+Previous Versions/
+PROMOTION/
+DOCS/*.docx
+HANDOVER*.md
+Freddy's Subtitle Toolbox - Ideas.md
+Package Updates - Notes.md
+RELEASE NOTES - draft.md
+graphify-out/
+.claude/
+.graphifyignore
+
+# Design files
+*.psd
+
+# Not used by the app, or not mine to publish
+HELP/images/the_way.png
+ARTWORK/satire.jpg
+ARTWORK/Design_movie_subtitle_icon_*.jpg
+ARTWORK/openclipart-*.svg
+ARTWORK/*mockup*

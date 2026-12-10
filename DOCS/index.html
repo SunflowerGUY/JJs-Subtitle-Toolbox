@@ -1,0 +1,1040 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>JJ's Subtitle Toolbox Help</title>
+<meta name="description" content="Fix subtitles that are out of time with the film: measure the drift, correct it, and make an SRT from the film&#39;s own speech. Free, for Windows.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="JJ's Subtitle Toolbox Help">
+<meta property="og:description" content="Fix subtitles that are out of time with the film: measure the drift, correct it, and make an SRT from the film&#39;s own speech. Free, for Windows.">
+<meta property="og:url" content="https://sunflowerguy.github.io/JJs-Subtitle-Toolbox/">
+<meta property="og:image" content="https://sunflowerguy.github.io/JJs-Subtitle-Toolbox/images/automatic.jpg">
+<meta name="twitter:card" content="summary_large_image">
+
+<!-- The help for JJ's Subtitle Toolbox (5 Nov 2026). Edit this file, then run make_help.py:
+     it puts the pictures inside and writes "Subtitle Toolbox Help.html" beside the app.
+     1.0 is filled in from the newest script. -->
+<style>
+:root {
+  --bg: #0b1020; --card: #151c33; --card2: #1b2445; --inset: #0f1529; --border: #2a3458;
+  --text: #e6e9f5; --muted: #8b93b5; --blue: #3d8bff; --link: #8fb8ff; --green: #34d399;
+  --amber: #fbbf24; --red: #f87171; --orange: #fb923c; --yellow: #fde047;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.6 "Segoe UI", system-ui, sans-serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover { text-decoration: underline; }
+nav { position: fixed; top: 0; left: 0; bottom: 0; width: 280px; overflow-y: auto; background: var(--card);
+      border-right: 1px solid var(--border); padding: 18px 14px 40px; }
+nav .brand { font-size: 19px; font-weight: 700; margin: 0 6px 2px; }
+nav .ver { color: var(--muted); font-size: 12px; margin: 0 6px 14px; }
+nav input { width: 100%; padding: 8px 10px; border-radius: 8px; border: 1px solid var(--border);
+            background: var(--inset); color: var(--text); font: inherit; font-size: 14px; margin-bottom: 6px; }
+nav .found { color: var(--muted); font-size: 12px; margin: 0 6px 10px; min-height: 16px; }
+nav ul { list-style: none; margin: 0; padding: 0; }
+nav li a { display: block; padding: 4px 8px; border-radius: 6px; color: var(--text); font-size: 14px; }
+nav li a:hover { background: var(--card2); text-decoration: none; }
+nav li a.here { background: #223b6c; }
+nav li li a { padding-left: 22px; color: var(--muted); font-size: 13px; }
+nav li.hidden { display: none; }
+main { margin-left: 280px; padding: 26px 40px 80px; max-width: 1180px; }
+section { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 6px 28px 22px;
+          margin-bottom: 22px; }
+section.hidden { display: none; }
+h1 { font-size: 30px; margin: 10px 0 2px; }
+h2 { font-size: 23px; margin: 18px 0 8px; color: #ffffff; }
+h3 { font-size: 17px; margin: 22px 0 6px; color: var(--orange); }
+p, li { max-width: 860px; }
+ul, ol { padding-left: 24px; }
+li { margin: 3px 0; }
+b, strong { color: #ffffff; }
+.lead { color: var(--muted); font-size: 16px; margin-top: 0; }
+kbd { display: inline-block; padding: 0 7px; border: 1px solid var(--border); border-bottom-width: 2px; border-radius: 6px;
+      background: var(--inset); font: 13px/1.6 Consolas, monospace; color: var(--yellow); white-space: nowrap; }
+code { background: var(--inset); padding: 1px 6px; border-radius: 5px; font: 13px Consolas, monospace; color: var(--green); }
+table { border-collapse: collapse; margin: 10px 0 14px; width: 100%; max-width: 980px; }
+th, td { text-align: left; vertical-align: top; padding: 7px 12px; border-bottom: 1px solid var(--border); }
+th { background: var(--card2); font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: .04em; }
+tr:nth-child(even) td { background: #121a31; }
+td:first-child { white-space: nowrap; }
+figure { margin: 14px 0 18px; }
+figure img { max-width: 100%; border-radius: 10px; border: 1px solid var(--border); display: block; }
+figcaption { color: var(--muted); font-size: 13px; margin-top: 6px; }
+.tip, .warn, .note { border-radius: 10px; padding: 10px 14px; margin: 12px 0; max-width: 900px; }
+.tip { background: #10291f; border-left: 4px solid var(--green); }
+.warn { background: #2d2614; border-left: 4px solid var(--amber); }
+.note { background: #142443; border-left: 4px solid var(--blue); }
+.tip b:first-child, .warn b:first-child, .note b:first-child { margin-right: 4px; }
+.steps { counter-reset: step; list-style: none; padding-left: 0; }
+.steps > li { counter-increment: step; position: relative; padding-left: 44px; margin: 10px 0; }
+.steps > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 30px; height: 30px; border-radius: 50%;
+                      background: var(--yellow); color: #15803d; font-weight: 800; text-align: center; line-height: 30px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 12px; margin: 12px 0; }
+.cards a { display: block; background: var(--card2); border: 1px solid var(--border); border-radius: 10px; padding: 12px 14px;
+           color: var(--text); }
+.cards a:hover { border-color: var(--blue); text-decoration: none; }
+.cards a b { display: block; color: var(--orange); margin-bottom: 2px; }
+.cards a span { color: var(--muted); font-size: 13px; }
+mark { background: var(--amber); color: #000; border-radius: 3px; padding: 0 2px; }
+.top { float: right; font-size: 12px; margin-top: 22px; }
+@media (max-width: 900px) { nav { position: static; width: auto; } main { margin-left: 0; padding: 16px; } }
+@media print {
+  nav, .top { display: none; } main { margin: 0; max-width: none; }
+  body { background: #fff; color: #000; } section { background: #fff; border-color: #bbb; break-inside: auto; }
+  h2, b, strong { color: #000; } h3 { color: #b45309; } td, th { background: #fff !important; color: #000; }
+  .tip, .warn, .note { background: #f4f4f4; } kbd, code { background: #eee; color: #000; }
+}
+nav a.dl { display: block; text-align: center; background: var(--blue); color: #fff; padding: 8px; border-radius: 8px; font-weight: 600; margin: 0 6px 14px; }
+nav a.dl:hover { text-decoration: none; filter: brightness(1.1); }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="brand">JJ's Subtitle Toolbox</div>
+  <div class="ver">Help for version 1.0</div>
+  <a class="dl" href="https://github.com/SunflowerGUY/JJs-Subtitle-Toolbox/releases/latest">Download</a>
+  <input id="search" type="search" placeholder="Search the help..." autocomplete="off">
+  <div class="found" id="found"></div>
+  <ul id="toc"></ul>
+</nav>
+
+<main>
+
+<!-- ============================================================== -->
+<section id="welcome" data-title="Welcome">
+<h1>JJ's Subtitle Toolbox</h1>
+<p class="lead">Subtitles only: no video editing. Put a film's subtitles in time, fix their words, make new ones with
+Whisper, and convert them to other formats. The film itself is never changed.</p>
+
+<figure><img src="images/start.jpg" alt="The Toolbox as it opens"><figcaption>The Toolbox as it opens:
+the menu bar, the six workspace tabs, and Automatic Timing Adjustments in front.</figcaption></figure>
+
+<h3>What do you want to do?</h3>
+<div class="cards">
+  <a href="#automatic"><b>Subtitles drift out of time</b><span>They start right but get later (or earlier) as the film goes on.</span></a>
+  <a href="#manual"><b>Every line is a bit early or late</b><span>The same amount all through the film.</span></a>
+  <a href="#advanced"><b>A few lines are out</b><span>Time single lines by hand, over the film's sound.</span></a>
+  <a href="#editor"><b>Fix words, or delete a bad line</b><span>The Subtitle Editor: type straight into the list.</span></a>
+  <a href="#whisper"><b>Can't find an SRT anywhere?</b><span>Make your own from the film's speech with Whisper.</span></a>
+  <a href="#crosscheck"><b>Whisper's words need fixing</b><span>Cross-check them against a downloaded SRT.</span></a>
+  <a href="#retime"><b>A subtitle made for another edit</b><span>In step in places, far out in others: Retime the Online File.</span></a>
+  <a href="#getting"><b>Looking for subtitles</b><span>The Web Resources menu opens subtitle websites.</span></a>
+  <a href="#converter"><b>Another format</b><span>SRT, ASS, WebVTT and more; Blu-ray and DVD picture subtitles read with OCR.</span></a>
+  <a href="#saving"><b>Put subtitles inside the film</b><span>Save Video with Embedded SRT makes a copy with them in.</span></a>
+</div>
+<p>Press <kbd>F1</kbd> in the Toolbox at any time: this help opens at the workspace you're in.</p>
+</section>
+
+<!-- ============================================================== -->
+<section id="quick-start" data-title="Quick start">
+<h2>Quick start</h2>
+<p>The most common job: a downloaded SRT that doesn't match your copy of the film.</p>
+<ol class="steps">
+  <li><b>Open the film.</b> <kbd>Ctrl</kbd>+<kbd>O</kbd>, or drop it on the picture.</li>
+  <li><b>Open the subtitles.</b> <kbd>Ctrl</kbd>+<kbd>L</kbd>, or drop the SRT on the picture.</li>
+  <li><b>Press Measure Drift</b> in Automatic Timing Adjustments. It listens to the film and works out what's wrong.</li>
+  <li><b>Press Apply Correction</b>, then play a few lines in different parts of the film to check them.</li>
+  <li><b>Press Fine Timing (Whisper)</b> (optional, a few minutes): every line is moved onto the moment its first word is spoken.
+      If the lines are all a little early or late, nudge them first with &minus;100 ms / +100 ms.</li>
+  <li><b>Save:</b> Save as a New SRT, or Save Video with Embedded SRT for a copy of the film with them inside.</li>
+</ol>
+<div class="tip"><b>Tip:</b> the yellow numbers beside the buttons in Automatic Timing Adjustments show the step to do next.
+It pulses until it's done.</div>
+<p>Just want to fix some words, with no film? Open the subtitles and go to the <a href="#editor">Subtitle Editor</a>
+(<kbd>Ctrl</kbd>+<kbd>5</kbd>). A film isn't needed there.</p>
+</section>
+
+<!-- ============================================================== -->
+<section id="window" data-title="The window">
+<h2>The window</h2>
+<ul>
+  <li><b>The menu bar</b> along the top has every function, with its key. See <a href="#menus">The menus</a>.</li>
+  <li><b>The workspace tabs</b> (<kbd>Ctrl</kbd>+<kbd>1</kbd> to <kbd>Ctrl</kbd>+<kbd>6</kbd>) choose what you're doing:
+      a rainbow of tabs, each its own colour. The open one is in full colour and raised, the others are muted, and the line under the tabs takes its colour.
+      On a narrow screen the tabs show short names. The version number is in the window's title bar.</li>
+  <li><b>The chips</b> on the right say whether FFmpeg and ffprobe were found (green). Hover over a chip for details.</li>
+</ul>
+<h3>The six workspaces</h3>
+<table>
+  <tr><th>Tab</th><th>Key</th><th>For</th></tr>
+  <tr><td><a href="#automatic">Automatic Timing Adjustments</a></td><td><kbd>Ctrl</kbd>+<kbd>1</kbd></td><td>Measuring drift and correcting it. Where the Toolbox opens.</td></tr>
+  <tr><td><a href="#manual">Manual Timing Adjustments</a></td><td><kbd>Ctrl</kbd>+<kbd>2</kbd></td><td>Moving every line earlier or later; Find Timing.</td></tr>
+  <tr><td><a href="#advanced">Advanced Timing Adjustments</a></td><td><kbd>Ctrl</kbd>+<kbd>3</kbd></td><td>Timing single lines on a timeline over the film's sound.</td></tr>
+  <tr><td><a href="#whisper">Whisper &amp; Cross-check</a></td><td><kbd>Ctrl</kbd>+<kbd>4</kbd></td><td>Making an SRT from the speech; then fixing its words from another SRT, or retiming that SRT to your copy.</td></tr>
+  <tr><td><a href="#editor">Subtitle Editor</a></td><td><kbd>Ctrl</kbd>+<kbd>5</kbd></td><td>Every line in a list, to type words and times and fix problems.</td></tr>
+  <tr><td><a href="#converter">Subtitle Converter</a></td><td><kbd>Ctrl</kbd>+<kbd>6</kbd></td><td>Converting files from one format to another.</td></tr>
+</table>
+<p>The same film and subtitles are open in every workspace. A change in one shows in the others.</p>
+
+<h3 id="preview">The film preview</h3>
+<p>Four workspaces show the film: the three timing ones and the Subtitle Editor. They share one preview, so
+playing carries on when you switch between them.</p>
+<ul>
+  <li>The subtitles are drawn over the picture as on a TV (untick <b>Show subtitles in the preview</b> to hide them).</li>
+  <li>Under the picture: <b>CURRENT CAPTION</b> (orange) with the line number, its times (green) and its words (yellow).
+      Between lines it says NEXT CAPTION.</li>
+  <li><b>Play</b> (<kbd>Space</kbd>) plays with sound. The step buttons go back or forward 10 s, 1 s or one frame;
+      <kbd>&larr;</kbd> <kbd>&rarr;</kbd> step a second.</li>
+  <li><b>Previous Line / Next Line</b> (<kbd>[</kbd> <kbd>]</kbd>) jump to the start of a line.</li>
+  <li>Drag the slider, or type a time in the box beside it (e.g. <code>1:23</code> or <code>83.5</code>) and press Enter.</li>
+  <li>With no film open, these controls are greyed until one is.</li>
+</ul>
+
+<h3 id="getting">Finding subtitles online</h3>
+<p>The <b>Web Resources</b> menu (<kbd>Alt</kbd>+<kbd>W</kbd>) opens these in your web browser: OpenSubtitles, MovieSubtitles,
+SubtitleCat, YTS Subs, SubDL, iSubtitles, Subf2m and SRT Files. They're other people's sites: many carry advertisements,
+so take care which download button you press. Download a subtitle, then open it with <kbd>Ctrl</kbd>+<kbd>L</kbd>.</p>
+
+<h3 id="opening">Opening files</h3>
+<ul>
+  <li><b>Film:</b> File &gt; Open Video (<kbd>Ctrl</kbd>+<kbd>O</kbd>), the Browse Video File button, or drop it on the picture.
+      MP4, MKV, MOV, AVI, M4V, WMV, WebM, TS, M2TS and MXF, and DVD files (VOB, MPG, MPEG), such as old home movies.</li>
+  <li><b>From a bought DVD or Blu-ray?</b> Rip it with MakeMKV first: disc files are copy-protected, and a film is split
+      across several VOB files. Open the MKV it makes.</li>
+  <li><b>Subtitles:</b> File &gt; Open Subtitles (<kbd>Ctrl</kbd>+<kbd>L</kbd>), Browse SRT Subtitle File, or drop it on the picture.
+      SRT, and also ASS, SSA, WebVTT, TTML, SAMI and MicroDVD (they're read as SRT).</li>
+  <li><b>A film with its own subtitles</b> (a text track inside an MKV or MP4) shows them straight away. The Toolbox tells you
+      the film already has subtitles, in case you opened it by mistake.</li>
+  <li><b>An SRT you open</b> always takes the place of the film's own subtitles.</li>
+  <li><b>A damaged SRT</b> (most lines turned to <code>&#65533;</code> or <code>???</code>) still opens, with a warning.</li>
+  <li><b>File &gt; Open Recent</b> reopens one of the last ten films <i>together with its SRT</i>. The SRT it remembers is the
+      newest one you saved for that film (Save as a New SRT or Save SRT), not the downloaded one, so it doesn't matter if
+      you delete the download once a film is done. A saved <code>[SBT]</code> film is listed on its own, with its
+      subtitles inside it.</li>
+  <li><b>If a file has moved,</b> Open Recent looks for the SRT by name beside the film and in the folders of the other
+      recent SRTs (an archive folder of finished SRTs, say). A file that's gone is marked "not found" in the list; open
+      it and you're told which one is missing, with a choice to find it or take it off the list. <b>Clear the List</b>
+      empties it.</li>
+</ul>
+</section>
+
+<!-- ============================================================== -->
+<section id="automatic" data-title="Automatic Timing Adjustments">
+<h2>Automatic Timing Adjustments</h2>
+<p class="lead">For subtitles that start in time but drift further out as the film goes on, or that jump partway.
+Usually they were timed for a copy at another frame rate. Moving every line by the same amount can't fix that:
+the times have to be stretched. This workspace measures it from the film's speech and corrects it.</p>
+
+<figure><img src="images/automatic.jpg" alt="Automatic Timing Adjustments, measured"><figcaption>Measured: subtitles timed for a
+23.976 fps copy on a 25 fps (PAL) copy of the film. Sixteen points on a straight line, 0.6 s late at the start and 77.5 s
+late by the end. Measure Drift named the cause by itself, and the box under the chart says what to do next.
+(The film is <i>Saturday Matinee</i>, the Toolbox's own test film: made-up scenes and lines.)</figcaption></figure>
+
+<figure><img src="images/automatic_after.jpg" alt="Automatic Timing Adjustments, corrected"><figcaption>After Apply Correction:
+<b>After correction</b> shows every point on the zero line, the line in the preview is in time with the speech, and the
+box says it's ready to save.</figcaption></figure>
+
+<h3>The steps</h3>
+<p>Yellow numbers 1 to 7 sit beside the buttons. The step to do next pulses; done steps stay yellow; later ones are grey.</p>
+<ol class="steps">
+  <li><b>Browse Video File</b>: open the film.</li>
+  <li><b>Browse SRT Subtitle File</b>: open its subtitles.</li>
+  <li><b>Measure Drift.</b> It listens to the speech and matches the lines to it, one stretch of the film at a time.
+      Each stretch that matches becomes a <b>reference point</b>. About 10&ndash;60 s for a whole film the first time;
+      measuring again is quick.</li>
+  <li><b>Apply Correction.</b> Every line moves onto the fit. The button is orange until it's applied, then green with a tick.
+      <b>Undo Correction</b> goes back to the times in the file.</li>
+  <li><b>Fine Timing (Whisper)</b> (optional): the deeper analysis, line by line. See <a href="#fine-timing">Fine Timing</a> below.
+      Skipped if Whisper isn't installed, or if you save without it.</li>
+  <li><b>Save as a New SRT.</b></li>
+  <li><b>Save Video with Embedded SRT</b> (optional): a copy of the film with the subtitles inside.</li>
+</ol>
+<div class="note"><b>Note:</b> Save asks first if the correction hasn't been applied: <b>Yes</b> applies it and saves,
+<b>No</b> saves the times as they are, <b>Cancel</b> saves nothing.</div>
+
+<h3 id="fine-timing">Fine Timing (Whisper)</h3>
+<p>Measure Drift puts the lines right on the whole, but each one can still be a few tenths of a second early or late:
+small, but enough to notice while you follow the story. <b>Fine Timing</b> fixes that line by line.
+<a href="#whisper">Whisper</a> listens to the whole film, each line's words are matched to the words it heard, and the line
+is moved onto the moment its first word is spoken.</p>
+<figure><img src="images/fine_timing_double_indemnity.png" alt="Fine Timing on Double Indemnity (1944)"><figcaption>Double Indemnity (1944)
+after Fine Timing. The blue reference points looked fine, but each teal dot is a line, at how far out it was before Fine Timing
+moved it: most a few tenths, some over a second.</figcaption></figure>
+<ul>
+  <li><b>It says first that it's a deeper analysis,</b> and roughly how long it will take: about a minute for every 10 minutes
+      of film with a graphics card, much longer without one. Then the big spinner shows how it's going;
+      <b>Abort</b> stops it, and nothing changes until it's finished.</li>
+  <li><b>It uses the Whisper &amp; Cross-check workspace's settings:</b> the model ('small' is a good choice), language,
+      surround sound and clean-up.</li>
+  <li><b>Lines Whisper didn't hear</b> move as the lines around them did. Descriptions of sounds, like
+      <code>[door slams]</code> or <code>&#9834; ... &#9834;</code>, move with their neighbours too.</li>
+  <li><b>Each line keeps its length,</b> none moves past another, and a line that would run into the next one ends just before it.</li>
+  <li><b>Undo Fine Timing</b> puts every line back in one go. It's also one <kbd>Ctrl</kbd>+<kbd>Z</kbd>.</li>
+  <li><b>Nothing is saved until you save.</b> Save as a New SRT names the file <code>[Super-Fine re-Timed]</code>.</li>
+  <li>It works with or without a drift correction: subtitles that are in sync on the whole can still be fine-timed.</li>
+  <li>Running it again on the same film is almost instant: Whisper's words are kept while the film is open.</li>
+  <li><b>Nudge before Fine Timing, not after.</b> Apply Correction sets the nudge back to zero, so nudge after it, then run Fine Timing.
+      A nudge after Fine Timing moves the lines off the first words it has just found.</li>
+  <li><b>Don't Apply Correction after Fine Timing.</b> Fine Timing puts each line on its first word, so a correction
+      measured before it would only move them all off again. The Toolbox asks first (No is the answer), and Save doesn't
+      offer to apply it. You can use Fine Timing on its own, without Apply Correction first: on a film that's already partly
+      in time (some of it timed by hand, say) that's the better way.</li>
+</ul>
+<div class="tip"><b>Tip:</b> check a few places in the film after Fine Timing, as you would after Apply Correction. Tested against
+subtitles timed by hand, about two lines in three end up within 0.2 s of where a person put them (from about one in three),
+but now and then a line ends up a little further out. Click the chart above or below a dot far from the others to see that line.</div>
+
+<h3>What it can tell you</h3>
+<table>
+  <tr><th>Result</th><th>What it means</th></tr>
+  <tr><td><b>In sync</b></td><td>Nothing to correct.</td></tr>
+  <tr><td><b>Constant offset</b></td><td>Every line is early or late by the same amount.</td></tr>
+  <tr><td><b>Frame-rate mismatch</b></td><td>Timed for a copy at another speed (e.g. 23.976 against 25 fps PAL). The exact ratio is used.</td></tr>
+  <tr><td><b>Nearly in sync: slight drift</b></td><td>Under a second of drift over the film, and no line more than half a second out; correcting it is optional.</td></tr>
+  <tr><td><b>Slight drift</b></td><td>Under a second of drift, but some lines are half a second or more out (often at one end of the film): worth correcting.</td></tr>
+  <tr><td><b>Mostly an offset, with slight drift</b></td><td>Every line is out the same way by 0.3 s or more, with a little drift on top: correct it.</td></tr>
+  <tr><td><b>Progressive drift</b></td><td>A steady drift that isn't a frame-rate ratio.</td></tr>
+  <tr><td><b>Jumps</b></td><td>A scene added or cut in one release. Each part gets its own offset; the jump is a red dashed line.</td></tr>
+  <tr><td><b>A scene missing from this film</b></td><td>Your copy lacks a scene the subtitles have. Those lines are left out (Undo brings them back).
+      One point of your own on the first line after the gap makes it exact.</td></tr>
+  <tr><td><b>Irregular</b></td><td>The points wander. Try <b>The drift is: Uneven</b> (see below).</td></tr>
+  <tr><td><b>Part of the film has no lines</b></td><td>The file stops early or has a hole (shaded amber on the chart). Play that part to check.</td></tr>
+</table>
+
+<h3>What to do next</h3>
+<p>Under the chart, a box says what to do next, judged from how far each measured stretch is still out:</p>
+<table>
+  <tr><th>The box says</th><th>When</th></tr>
+  <tr><td><b>Next: Apply Correction (4)</b></td><td>A correction has been measured but isn't on the lines yet.</td></tr>
+  <tr><td><b>Next: save (6 or 7)</b> (green)</td><td>Every stretch is within 0.3 s: finer than anyone will notice. Play a line or two and nudge the lines if they're all a little early or late; Fine Timing after that is optional.</td></tr>
+  <tr><td><b>Recommended: Fine Timing (5)</b> (blue)</td><td>Some stretches are still 0.3 to 1 s out; it names where. Fine Timing times each line to its first word.
+      (Without Whisper it points to Advanced Timing Adjustments instead.)</td></tr>
+  <tr><td><b>Look closer before saving</b> (amber)</td><td>Something is still a second or more out: play those places first.</td></tr>
+  <tr><td><b>Check the preview, then save</b> (amber)</td><td>The drift is set to Uneven. That correction meets every point, so the
+      chart can't show what's left: play a few lines between points.</td></tr>
+</table>
+<p>If part of the film had no points, it also reminds you to play a little of that part.</p>
+
+<h3>Your own points</h3>
+<p>Go to a line, nudge it (the buttons in the column) until it's in time, then press <b>Add Point at the Playhead</b>.
+Your points count twice as much as the speech's. Click a point (in the list or on the chart) to go to it;
+<b>On / Off</b> leaves it out of the fit; <b>Delete</b> removes it.</p>
+
+<h3>The drift is: Steady or Uneven</h3>
+<p>Choose the kind of drift the chart shows. A green or amber note beside the buttons says which one suits the film.</p>
+<ul>
+  <li><b>Steady</b> (the default): the dots line up, flat or sloping. It suits an offset, a frame-rate mismatch or a steady drift.
+      One straight line goes through all the points, so a small error in any one point averages out.</li>
+  <li><b>Uneven</b>: the dots wander up and down (subtitles timed by hand, or badly converted). The correction bends to pass
+      through every point, so one bad point bends its whole stretch with it.</li>
+</ul>
+<div class="warn"><b>With Uneven, the After chart is always flat.</b> The correction is made to meet every point, so a flat
+chart doesn't prove the timing is right. Play a few lines between points in the preview.</div>
+<div class="tip"><b>Uneven isn't Fine Timing.</b> Both choices move the lines in whole stretches, from a few dozen measured points.
+<a href="#fine-timing">Fine Timing</a> (step 5) times each line on its own, to its first spoken word.</div>
+
+<h3>Reading the chart</h3>
+<p>See the <a href="#gallery">chart gallery</a> for a picture of each shape. Film time goes across; the error goes up. <b>Before correction</b> shows how late (+) or early the lines in the file are,
+with the fit in green. <b>After correction</b> (a deep green background) shows what the correction leaves; after Fine Timing it also has a
+small teal dot for each line Whisper heard, at how far out it was before it was moved.
+A hollow dot is a point left out of the fit; one far off the scale is pinned at the top or bottom edge with an arrow and its value (e.g. ↑ +115.7 s), so it doesn't squash the others. The chart turns by itself when you measure and when you apply. Click it to go to that moment.</p>
+<table>
+  <tr><th>The chart shows</th><th>Usual cause</th></tr>
+  <tr><td>A straight line, flat</td><td>A constant offset.</td></tr>
+  <tr><td>A straight line, sloping</td><td>A speed or frame-rate difference.</td></tr>
+  <tr><td>A line with a step in it</td><td>A scene added or trimmed in one release. A step <i>down</i> is a scene missing from your copy.</td></tr>
+  <tr><td>Points that wander about a line</td><td>Subtitles timed by hand, or a sloppy conversion.</td></tr>
+  <tr><td>A line that stops (amber band)</td><td>A file cut short, or the first of two CD parts.</td></tr>
+</table>
+<div class="warn"><b>What no timing fix can mend:</b> lines missing, in the wrong order, or from a different cut with
+scenes moved about. For those, make a <a href="#whisper">Whisper</a> transcription, then either
+<a href="#retime">retime the downloaded file</a> to your copy or <a href="#crosscheck">cross-check</a> the transcription.</div>
+<div class="tip"><b>Tip:</b> on a short clip there's too little talking to measure; it needs a whole film, or a long stretch of one.</div>
+</section>
+
+<!-- ============================================================== -->
+<section id="gallery" data-title="Chart gallery: kinds of alignment">
+<h2>Chart gallery: the kinds of alignment</h2>
+<p class="lead">What Measure Drift's chart looks like for each kind of timing problem, from real films and real downloaded
+subtitles. Each dot is a stretch of the film where the lines were matched to the speech: above the zero line the lines
+are late, below it they're early. The green line is the fit, the correction Apply Correction makes.</p>
+<p>The orange upright line is only the playhead.</p>
+
+<h3>1. Perfect alignment</h3>
+<figure><img src="images/chart_in_sync.jpg" alt="In sync: Double Indemnity"><figcaption><b>Double Indemnity (1944): In sync, nothing
+to correct.</b> The dots sit on a flat line within about a tenth of a second of zero. The small scatter is the measuring's, not the
+subtitles'. Leave it, or try <a href="#fine-timing">Fine Timing</a> for the last tenths.</figcaption></figure>
+
+<h3>2. Constant offset</h3>
+<figure><img src="images/chart_offset.jpg" alt="Constant offset: Charade"><figcaption><b>Charade (1963): Constant offset.</b>
+Flat, but every line is about 0.8 s late, from the first minute to the last. The subtitles were made for this cut and speed,
+but with a different start (often a studio logo or a few seconds of black). Apply Correction moves every line by the same amount,
+just as Manual Timing Adjustments would.</figcaption></figure>
+
+<h3>3. Frame-rate error, but otherwise perfect</h3>
+<figure><img src="images/chart_frame_rate.jpg" alt="Frame-rate mismatch: The Best Exotic Marigold Hotel"><figcaption><b>The Best
+Exotic Marigold Hotel (2011): Frame-rate mismatch.</b> A perfectly straight slope that starts at zero: in time at the start,
+then later and later, nearly 5 minutes out by the end. The subtitles were timed for a 23.976 fps copy and this is a 25 fps (PAL)
+copy, which runs 4% faster. Measure Drift names the two frame rates and uses their exact ratio, so every line lands in time.
+See also the pictures at the top of <a href="#automatic">Automatic Timing Adjustments</a>.</figcaption></figure>
+
+<h3>4. Mostly an offset, with a slight drift</h3>
+<figure><img src="images/chart_offset_slight_drift.jpg" alt="Offset with slight drift: Same Time Next Year"><figcaption><b>Same Time
+Next Year (1978): Mostly an offset, with slight drift.</b> Every line is early, 1.9 s at the start and 1.2 s by the end: a gentle
+slope that never comes near zero. The drift alone (0.7 s) looks small, but the offset is what you'd notice. Correct it.</figcaption></figure>
+
+<h3>5. Staggered: a step where a scene is missing</h3>
+<figure><img src="images/chart_step.jpg" alt="A step: Battle of Britain"><figcaption><b>Battle of Britain (1969): Constant offset,
+with a scene missing from this film.</b> Two flat lines with a step of nearly 10 s between them, at the red dashed line. The
+subtitles were made for a release with a scene this copy doesn't have: after it, every line is 10 s late. Each part gets its own
+offset, and the lines of the missing scene are left out (Undo brings them back).</figcaption></figure>
+
+<h3>6. Frame-rate error and a step together</h3>
+<figure><img src="images/chart_frame_rate_jump.jpg" alt="Frame-rate mismatch with a step: Seventh Heaven"><figcaption><b>Seventh Heaven
+(1937): Frame-rate mismatch, with a scene missing.</b> Two sloping lines with a jump between them: the subtitles were timed for
+24 fps against this film's 23.976 (0.1% apart) and a scene is missing too. Every copy found online had the same faults; a
+<a href="#whisper">Whisper</a> transcription gave a fresh start.</figcaption></figure>
+
+<h3>7. Staggered: wandering about the line</h3>
+<figure><img src="images/chart_irregular.jpg" alt="Wandering: Bells of St Marys"><figcaption><b>The Bells of St Mary's (1945):
+Progressive drift, irregular.</b> The dots follow a slope, but in uneven steps, up to a second either side of it. Usually
+subtitles timed by hand, or a sloppy conversion. Steady is a good start; <b>Uneven</b> meets every dot
+instead. Check a few places in the preview, and use Fine Timing or <a href="#advanced">Advanced Timing Adjustments</a> for lines
+still out.</figcaption></figure>
+
+<div class="tip"><b>After the correction:</b> press <b>After correction</b> above the chart. Whatever the shape before, the dots
+should now lie along the zero line. If some don't, those parts of the film need a closer look.</div>
+</section>
+
+<!-- ============================================================== -->
+<section id="manual" data-title="Manual Timing Adjustments">
+<h2>Manual Timing Adjustments</h2>
+<p class="lead">Moves every line earlier or later by the same amount. For anything more, use Automatic or Advanced Timing Adjustments.</p>
+<figure><img src="images/manual.jpg" alt="Manual Timing Adjustments"><figcaption>Manual Timing Adjustments: the film, the
+offset, the nudge buttons, the jog wheel and Find Timing.</figcaption></figure>
+<ul>
+  <li><b>Nudge buttons:</b> &minus;1 s, &minus;100 ms, &minus;50 ms, +50 ms, +100 ms, +1 s.</li>
+  <li><b>Jog wheel:</b> drag left for earlier, right for later (10 ms a pixel). Hold <kbd>Shift</kbd> for fine (1 ms) or
+      <kbd>Ctrl</kbd> for fast (100 ms). The mouse wheel over it turns 100 ms a click.</li>
+  <li><b>Reset to Zero:</b> back to the times in the file.</li>
+  <li><b>Find Timing</b> listens to the film's speech and moves the lines to match, up to a minute either way.
+      It needs a whole film, or a long stretch of one. On 5.1 films it listens mostly to the centre channel, where the talking is.</li>
+  <li>The offset shows in big figures; amber means the lines have been moved.</li>
+</ul>
+<p>Timing &gt; Move Every Line in the menu does the same as the nudge buttons.</p>
+</section>
+
+<!-- ============================================================== -->
+<section id="advanced" data-title="Advanced Timing Adjustments">
+<h2>Advanced Timing Adjustments</h2>
+<p class="lead">For the odd line that comes in early, hangs on too long or covers two speakers, once the whole file is in time.
+Like a video editor's subtitle track.</p>
+<figure><img src="images/advanced.jpg" alt="Advanced Timing Adjustments"><figcaption>The caption timeline under the
+picture: a block for each line over the film's waveform, with speech shaded green. The chosen line is outlined.</figcaption></figure>
+
+<h3>The caption timeline</h3>
+<ul>
+  <li>A block for each line, over the film's <b>waveform</b>. Speech is shaded green (<b>Show speech</b>).</li>
+  <li>The line at the playhead is outlined in orange; the chosen line is bright blue; lines over 20 characters a second are amber.</li>
+  <li><b>Zoom</b> with the mouse wheel or the Zoom slider; <b>Whole Film</b> zooms right out; <kbd>Shift</kbd>+wheel scrolls.</li>
+  <li>Click or drag on the ruler or the waveform to move the playhead.</li>
+  <li>The film's sound is read once, in the background, and kept, so it opens at once the next time.</li>
+</ul>
+
+<h3>Editing</h3>
+<ul>
+  <li><b>Drag a block</b> to move a line; <b>drag its edge</b> to change its start or end. A line never runs over its neighbours.</li>
+  <li><b>Snap</b> (on): a dragged edge snaps to where speech starts or stops, and to the playhead.</li>
+  <li><b>Ripple</b> (<kbd>R</kbd>): moving a line moves every line after it too.</li>
+  <li><b>At Playhead</b>: <kbd>I</kbd> starts the chosen line at the playhead, <kbd>O</kbd> ends it there. The quickest way to time by ear:
+      play, pause where the speech starts, press <kbd>I</kbd>.</li>
+  <li><b>Move</b> &minus;100 ms, &minus;1 frame, +1 frame, +100 ms (<kbd>Ctrl</kbd>/<kbd>Shift</kbd>+<kbd>&larr;</kbd> <kbd>&rarr;</kbd>).</li>
+  <li><b>In / Out</b> can be typed (e.g. <code>0:03:19,120</code>) and set with Enter.</li>
+  <li><b>Split Words</b> (<kbd>Ctrl</kbd>+<kbd>B</kbd>) at the playhead; <b>Merge Next</b> (<kbd>Ctrl</kbd>+<kbd>M</kbd>).</li>
+  <li><b>Split</b>, for a caption that's missing: right-click a line on the timeline, or press <kbd>S</kbd> or <kbd>Insert</kbd> with the mouse over it. It becomes two copies
+      with the same words, each half as long. Then correct the words in the Subtitle Editor.</li>
+  <li><b>Delete</b> deletes the line and pulls the lines after it up into the gap; <b>Backspace</b> deletes it and leaves the others alone.
+      <kbd>Ctrl</kbd>+click or <kbd>Shift</kbd>+click to choose several (for a scene missing from your copy).</li>
+  <li><b>Undo / Redo</b> (<kbd>Ctrl</kbd>+<kbd>Z</kbd>, <kbd>Ctrl</kbd>+<kbd>Y</kbd>): up to 300 steps. A whole drag is one step.</li>
+</ul>
+<p>The <b>Captions</b> list on the right shows each line's In, Out, length, characters a second (CPS) and words.
+Click a line to choose it; <kbd>[</kbd> <kbd>]</kbd> step through them.</p>
+</section>
+
+<!-- ============================================================== -->
+<section id="editor" data-title="Subtitle Editor">
+<h2>Subtitle Editor</h2>
+<p class="lead">Every line of the open subtitles in a list under the film. Type words and times straight into the list,
+find and fix problems, delete bogus lines, and save in any format.</p>
+<figure><img src="images/editor.jpg" alt="The Subtitle Editor"><figcaption>The Subtitle Editor: the film, the list of lines with
+its Check column, the chosen line's card and Save.</figcaption></figure>
+<ul>
+  <li><b>Click a line</b> and the film goes to it. Play or scrub the film and the line at the playhead is chosen in the list.</li>
+  <li>It edits the same lines as the timing workspaces, so changes show in the preview at once. Undo is shared with Advanced Timing.</li>
+  <li><b>No film needed.</b> With only subtitles open, everything works but the film's own controls, which are greyed until a film is open.</li>
+</ul>
+
+<h3 id="editor-typing">Typing in the list</h3>
+<figure><img src="images/editor_typing.jpg" alt="Typing a line's words in the list"><figcaption>Typing a line's words:
+a box opens right on the row.</figcaption></figure>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td>Double-click the words, <kbd>Enter</kbd> or <kbd>F2</kbd></td><td>Type the line's words.</td></tr>
+  <tr><td><kbd>Enter</kbd></td><td>Keep them, and open the next line. Go through a film without the mouse.</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>A second row.</td></tr>
+  <tr><td><kbd>Tab</kbd></td><td>Keep them, and stay on the line.</td></tr>
+  <tr><td><kbd>Esc</kbd></td><td>Put them back as they were.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Up</kbd> / <kbd>Down</kbd></td><td>Keep them, and open the line before / after.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd></td><td>Split the line where the cursor is.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Italics on / off.</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Keep them, and play the line.</td></tr>
+  <tr><td>Double-click Start or End</td><td>Type a time (e.g. <code>1:02:03,450</code>), then <kbd>Enter</kbd>.</td></tr>
+</table>
+<ul>
+  <li>Each line typed in is one undo step. Clicking another line, scrolling or pressing a button keeps what you typed.</li>
+  <li><code>&lt;i&gt;...&lt;/i&gt;</code> is italics. A line can't be left empty: to get rid of it, delete it.</li>
+</ul>
+
+<h3 id="editor-checks">The checks, and bogus lines</h3>
+<p>Every line is checked as it changes. The <b>Check</b> column says what's wrong:</p>
+<table>
+  <tr><th>Check</th><th>When</th></tr>
+  <tr><td><b style="color:var(--red)">broken</b></td><td>No letters or numbers, or a tag left half-written, such as <code>&lt;font color="</code> from a transcription error.</td></tr>
+  <tr><td>overlaps</td><td>Starts before the line before it ends.</td></tr>
+  <tr><td>too fast</td><td>Over 20 characters a second: hard to read in time.</td></tr>
+  <tr><td>too short / too long</td><td>Under 0.83 s / over 7 s on screen.</td></tr>
+  <tr><td>rows</td><td>More than two rows, or a row over 42 characters.</td></tr>
+</table>
+<figure><img src="images/editor_problems.jpg" alt="Problems only"><figcaption>Problems only: just the lines with a problem.
+The broken line is red.</figcaption></figure>
+<ul>
+  <li><b>Problems only</b> shows just those lines. <b>Previous / Next Problem</b> step through them.</li>
+  <li><b>Delete Broken Lines</b> deletes every broken line at once. Undo brings them back.</li>
+</ul>
+
+<h3>The Chosen Line card</h3>
+<ul>
+  <li><b>Start</b> and <b>End</b> (type a time and press Enter), the length, and the reading speed (CPS).</li>
+  <li><b>Play Line</b> plays the line in the film, with its sound, and stops at its end.</li>
+  <li><b>Start / End at Playhead</b> (<kbd>I</kbd> / <kbd>O</kbd>) time the line by the film.</li>
+  <li><b>Italic, Split, Merge Next, Delete.</b> Delete leaves the other lines' times alone; it deletes only lines you've chosen.</li>
+  <li><b>Add Before</b> (<kbd>Insert</kbd>) puts a new line above the chosen one, for a caption that's missing; <b>Add After</b> puts one in the gap after the chosen one; <b>Add at Playhead</b> puts one where the film is.
+      Each needs half a second of room, and opens for typing.</li>
+  <li><b>Undo / Redo.</b></li>
+</ul>
+
+<h3 id="editor-music">Fix Music Marks</h3>
+<p>Subtitles taken from a disc's pictures often show <code>J'</code> or <code>J"</code> where a &#9834; belongs.
+<b>&#9834; Fix Music Marks</b> (beside Replace All, or Edit &gt; Fix Music Marks) puts the &#9834; back in every line, as one
+undo step. Save afterwards. It goes by the text alone: it can't mark singing that has no mark at all.</p>
+
+<h3>Find and Replace</h3>
+<ul>
+  <li><b>Find</b> (<kbd>Ctrl</kbd>+<kbd>F</kbd> from anywhere): type, then <kbd>Enter</kbd> for the next line with it.</li>
+  <li><b>Replace</b> in the chosen line, then on to the next; <b>Replace All</b> in one go (one undo step).</li>
+  <li><b>Match case</b> if ticked. It searches the words as written, tags and all.</li>
+</ul>
+
+<h3>Sentence Case</h3>
+<p>Subtitles written ALL IN CAPITALS are hard to read. <b>Aa Sentence Case...</b> (above the list, or Edit &gt; Sentence Case)
+puts every line in small letters, with a capital where one belongs:</p>
+<ul>
+  <li>the first word of each sentence, carried across lines (a line that carries on a sentence keeps a small letter),
+      after a dialogue dash, and after a sound note such as [ Thunder ];</li>
+  <li><b>I</b>, I'm, I'll, I've and I'd;</li>
+  <li>words usually written with one, such as London, Monday, Christmas, Mr and TV, and a title before a name or
+      when someone is called by it (Captain Sinbad; Thank you, Captain).</li>
+</ul>
+<p>The Toolbox can't tell a name it doesn't know from an ordinary word, so the window lists those words, each with a
+line it's in. The likely names are ticked: check them, tick or untick, add any it missed under <b>Other names</b>,
+then <b>Convert Every Line</b>. The button turns blue when most of the lines are in capitals.</p>
+<div class="tip"><b>Tip:</b> after converting, look down the list for a name that lost its capital, and put it right with
+Replace All (Match case off). Undo (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) puts every line back in capitals.</div>
+
+<h3>Spell Check</h3>
+<p><b>abc Spell Check...</b> (above the list, Edit &gt; Spell Check, or <kbd>F7</kbd>) reads every line and lists each
+word it doesn't know, with the line's number and start time. It reads only the words: the timing is never touched.</p>
+<figure><img src="images/spell_check.jpg" alt="The Spell Check window"><figcaption>Spell Check: the chosen word is
+underlined in red in its line, with its likely right spelling in <b>Change to</b>.</figcaption></figure>
+<ul>
+  <li><b>Double-click</b> a word (or <b>Go to the Line</b>): the editor goes to its line and opens it for typing, with
+      the word picked out, ready to type over.</li>
+  <li><b>Change</b> puts in the word in <b>Change to</b>: choose another suggestion from its list, or type the right
+      word. <b>Change All</b> changes it everywhere in the film (and its <i>'s</i> form). Both are one undo step.</li>
+  <li><b>Ignore</b> leaves the word as it is, in this film.</li>
+  <li><b>Add to Dictionary</b> is for words that are right but aren't in the dictionary, mostly names. They're never
+      shown again, in any film. They're kept in <code>spelling_words.txt</code> beside the Toolbox, one a line:
+      to take one out again, delete its line.</li>
+</ul>
+<p>The window stays open beside the editor while you put lines right, and reads them all again each time you come back
+to it. It knows British and American spellings, and words like <i>gonna</i> and <i>ain't</i>.</p>
+<div class="tip"><b>Tip:</b> it finds words that aren't words. A typo that makes another real word (<i>form</i> for
+<i>from</i>, <i>lightning</i> for <i>lighting</i>) can't be found: those still need your eye.</div>
+
+<h3>Saving from the editor</h3>
+<ul>
+  <li><b>Save as a New SRT</b>, then <kbd>Ctrl</kbd>+<kbd>S</kbd> saves into the same file. Changed words name it <code>[Edited]</code>.</li>
+  <li><b>Save Video with Embedded SRT</b> (with a film open): a copy of the film with these lines inside.</li>
+  <li><b>Save in This Format</b>: ASS, SSA, WebVTT, TTML, MicroDVD, MPL2 or plain text.</li>
+</ul>
+
+<h3>With no film</h3>
+<figure><img src="images/editor_no_film.jpg" alt="The editor with subtitles only"><figcaption>Subtitles only: the film's
+controls are greyed; editing, checks, find and saving all work.</figcaption></figure>
+</section>
+
+<!-- ============================================================== -->
+<section id="whisper" data-title="Whisper: making subtitles">
+<h2>Whisper: making subtitles from the speech</h2>
+<p class="lead"><b>Can't find an SRT anywhere? Use this feature to make your own.</b> Whisper listens to the film and
+writes down what's said, with the time each line is spoken, as an SRT subtitle file.
+It's on the left of the Whisper &amp; Cross-check workspace.</p>
+
+<h3>Why make your own?</h3>
+<ul>
+  <li><b>No subtitles to be had.</b> Old, rare or home films often have none online, in any language.</li>
+  <li><b>The ones online don't fit your copy.</b> Downloaded subtitles are often made for another release: another
+      frame rate, another cut, scenes missing or added. When every copy online has the same fault, Whisper gives you
+      a fresh start. (Seventh Heaven, 1937: every SRT found online drifted and jumped; Whisper's lines were typically
+      within 0.15 s of the speech.)</li>
+  <li><b>Timed to this film.</b> The times come from the film's own sound track, so they fit the copy you have,
+      with no drift to correct.</li>
+  <li><b>On your own computer.</b> Nothing is uploaded and nothing is paid for: the film never leaves your PC.</li>
+  <li><b>Good words can come later.</b> Whisper can mishear names and quiet lines. Fix them by hand with
+      <b>Edit the Words...</b>, or let the <a href="#crosscheck">Cross-check</a> take the words from a downloaded SRT
+      while keeping Whisper's timing: the best of both.</li>
+</ul>
+<figure><img src="images/whisper.jpg" alt="Whisper and Cross-check"><figcaption>Whisper on the left, the Cross-check on the right.
+The yellow numbers are the steps.</figcaption></figure>
+<ol class="steps">
+  <li><b>Transcribe to SRT</b> (<kbd>F5</kbd>). Choose the settings first (below). It shows how far it's got and how long is left;
+      <b>Abort</b> stops it.</li>
+  <li><b>Save Transcribed SRT.</b> Whisper doesn't save by itself. The button is orange until saved, then green.
+      It goes beside the film: <code>Film [m3].mp4</code> &rarr; <code>Film Trans(small) [m3].srt</code>, with the model that heard it (<code>Trans(med)</code> for medium). Change... saves it elsewhere.</li>
+  <li><b>Edit the Words...</b> fixes any words Whisper got wrong (see below).</li>
+  <li><b>Cross-check</b> (optional): fix the words from a downloaded SRT. See <a href="#crosscheck">Cross-check</a>.</li>
+</ol>
+
+<h3>The settings</h3>
+<table>
+  <tr><th>Setting</th><th>What it does</th></tr>
+  <tr><td><b>Model</b></td><td>How big a Whisper. Bigger is slower but copes better with noise, accents and quiet stretches.</td></tr>
+  <tr><td><b>Language</b></td><td>The spoken language. Choose it if you know it: Auto-detect hears only the first 30 seconds.</td></tr>
+  <tr><td><b>Surround sound</b></td><td><b>Dialogue focus</b> (mostly the centre channel), Centre channel only, or Mix all channels.</td></tr>
+  <tr><td><b>Clean-up</b></td><td><b>Light</b> reduces hiss, hum and steady noise. <b>Strong</b> only for very poor recordings.</td></tr>
+  <tr><td><b>CPU use</b></td><td>How many processor cores Whisper may use. Fewer leaves more for other work.</td></tr>
+  <tr><td><b>Low priority</b></td><td>Your other work is served first while Whisper runs.</td></tr>
+  <tr><td><b>Names &amp; words</b></td><td>Names and special words, with commas between, so Whisper spells them right.</td></tr>
+</table>
+<table>
+  <tr><th>Model</th><th>Good for</th></tr>
+  <tr><td>tiny</td><td>A quick test only.</td></tr>
+  <tr><td>base</td><td>Clear speech with almost no background sound.</td></tr>
+  <tr><td><b>small</b></td><td><b>Most films</b> (the default).</td></tr>
+  <tr><td>medium</td><td>Noise, music, accents, mumbling.</td></tr>
+  <tr><td>turbo</td><td>The hardest films, and faster than medium. A little weaker on some languages.</td></tr>
+</table>
+<div class="note"><b>Speed:</b> with the GPU Whisper Pack, Whisper runs on the graphics card. The 5-minute Court Jester clip:
+small 18 s on the GPU, 48 s on the processor. The first run also loads the model.</div>
+
+<h3 id="whisper-packs">Which Whisper Pack?</h3>
+<p>Whisper comes in a separate folder, the <b>Whisper Pack</b>, kept beside the Toolbox. <b>It is not supplied with the Toolbox:</b>
+the Toolbox gets it for you, once, from Whisper's and PyTorch's own sites (python.org, PyPI and pytorch.org).</p>
+<figure><img src="images/whisper_get.jpg" alt="The Get Whisper row in Whisper and Cross-check"><figcaption>With no Whisper Pack, the amber row and <b>Get Whisper...</b> show at the top, and the log says which pack suits this PC.</figcaption></figure>
+<p><b>To get it:</b> open <b>Whisper &amp; Cross-check</b> and press <b>Get Whisper...</b> (Fine Timing offers the same when there is no pack).
+The Toolbox looks at your graphics card, says which pack suits it and how big the download is, and asks before it starts. You can
+keep using the Toolbox while it works (several minutes), and <b>Abort</b> stops it and keeps nothing. When it says it is ready,
+close the Toolbox and open it again. You don't need Python, and nothing is installed outside the Toolbox's folder.</p>
+<table>
+  <tr><th>Graphics card</th><th>Pack</th><th>Download</th></tr>
+  <tr><td>NVIDIA GTX 750, 900 or 10 series</td><td><b>GTX</b></td><td>about 2.6 GB</td></tr>
+  <tr><td>NVIDIA GTX 16, RTX 20, 30 or 40 series</td><td><b>GTX</b> (or RTX, with driver 580 or newer)</td><td>about 2.6 GB</td></tr>
+  <tr><td>NVIDIA RTX 50 series</td><td><b>RTX</b></td><td>about 2.5 GB</td></tr>
+  <tr><td>AMD, Intel or no graphics card</td><td><b>CPU</b></td><td>a few hundred MB</td></tr>
+</table>
+<p>It needs about 12 GB free where the Toolbox is while the GTX or RTX pack is made (3 GB for CPU). If you'd rather not use the button,
+<code>make_whisper_pack.bat</code> in the Toolbox's folder makes the same pack with your own Python 3.14.</p>
+<p>Only NVIDIA cards speed Whisper up; on the processor it works, but takes much longer. If the pack doesn't suit your card,
+or the card fails (too little memory, for instance), Whisper carries on using the processor and a message says why and what
+to do. Only one pack at a time: to change, delete the <code>Whisper Pack</code> folder and press <b>Get Whisper...</b> again.</p>
+
+<h3 id="edit-the-words">Edit the Words</h3>
+<p>Opens the transcription in the <a href="#editor">Subtitle Editor</a>, with the whole of it to work with: the words,
+deleting lines Whisper heard in music or noise, splitting, merging, and timing single lines beside the film.</p>
+<ul>
+  <li>Not saved yet? Edit the Words saves it first, as <b>Save Transcribed SRT</b> would.</li>
+  <li>Double-click a line's words in the list to type the fix. <b>Delete</b> takes a line out; <b>Undo</b>
+      (<kbd>Ctrl</kbd>+<kbd>Z</kbd>) brings it back.</li>
+  <li>The save button says <b>Save into Whisper's SRT</b> (<kbd>Ctrl</kbd>+<kbd>S</kbd>): the words go back into the same
+      SRT, where the <a href="#crosscheck">Cross-check</a> reads them. If it was cross-checked already, cross-check again.</li>
+</ul>
+<div class="tip"><b>Tip:</b> open the film too, and <b>Play Line</b> (<kbd>Ctrl</kbd>+<kbd>Enter</kbd>) lets you hear each line.</div>
+</section>
+
+<!-- ============================================================== -->
+<section id="crosscheck" data-title="Cross-check">
+<h2>Cross-check: using a downloaded SRT</h2>
+<p class="lead">Fixes a transcribed SRT's words from a downloaded copy of the film's subtitles, keeping Whisper's timing.
+On the right of the Whisper &amp; Cross-check workspace.</p>
+<p><b>Do this</b> chooses between two jobs with the same two files: <b>Correct Whisper's Words</b> (below), or
+<a href="#retime">Retime the Online File</a>.</p>
+<p><b>The rules for correcting:</b> every transcribed time is kept exactly; no line is added or taken away; where the downloaded copy has
+nothing to match, Whisper's words stay; italics are kept; font tags aren't brought across.</p>
+<ol class="steps">
+  <li><b>Open the film, then this workspace.</b> SRTs beside the film are found: a name with "Trans" is the transcribed one,
+      and one without Trans, Corrected, Timed or Retimed is the downloaded one. Or choose them with Open...</li>
+  <li><b>Press Cross-check.</b> Nothing is saved yet.</li>
+  <li><b>Review.</b> The buttons above the list show <b>Corrected</b>, <b>Same</b>, <b>No online match</b> or <b>All lines</b>.
+      Untick a correction to keep Whisper's words (<kbd>D</kbd>, double-click or <kbd>Space</kbd>).
+      <b>Listen to This Line</b> (<kbd>L</kbd> or <kbd>Enter</kbd>) plays it.
+      <b>Delete This Caption</b> (<kbd>Delete</kbd> in the list) leaves one Whisper invented out of the saved SRT; it stays in the list in red, and the same button puts it back.</li>
+  <li><b>Save Corrected SRT.</b> <code>Film Trans(small) [m3].srt</code> &rarr; <code>Film Corrected(small) [m3].srt</code>.
+      It checks every time code is unchanged first.</li>
+</ol>
+<h3>Editing a line by hand</h3>
+<ul>
+  <li>Type in either box under the list, then <b>Save Line Edits</b>. The box with a green border, <b>GOES IN THE FILE</b>, is the one saved.</li>
+  <li>Edited lines show &#9998; in the list. <b>Undo Line Edits</b> puts the words back.</li>
+</ul>
+<h3 id="retime">Retime the Online File: a subtitle made for a different edit</h3>
+<p>Use this when the downloaded SRT's words are good but it goes in and out of step, because your copy of the film has
+scenes cut or added, and Measure Drift can't correct it. It needs the same two files as the Cross-check; choose
+<b>Retime the Online File</b> beside <b>Do this</b>, then press <b>Retime</b>.</p>
+<ul>
+  <li>The downloaded lines keep their words and line breaks. Each section is moved by its own amount, taken from where
+      Whisper heard the same words. The <b>Moved</b> column shows it, with &#9654; where a section starts.</li>
+  <li>Speech the downloaded file doesn't cover gets Whisper's own line (<b>Whisper fills</b>, amber). Check these: over
+      music or another language they can be wrong. <b>Delete This Caption</b> leaves one out.</li>
+  <li>Downloaded lines with no place in your copy are listed under <b>Left out</b> and aren't saved.</li>
+  <li><b>Save Retimed SRT.</b> <code>Film Trans(small) [m3].srt</code> &rarr; <code>Film Retimed(small) [m3].srt</code>.
+      The downloaded file isn't changed.</li>
+  <li>If too few words match (the wrong film, or another language), it says so and makes nothing.</li>
+  <li>Music marks that were read as <code>J'</code> or <code>J"</code> are put back as &#9834;, here and in the Cross-check.
+      For a file you already have, use <b>Fix Music Marks</b> in the Subtitle Editor (Undo reverses it).</li>
+  <li>Then watch it over the film, especially just after a &#9654; and during songs.</li>
+</ul>
+</section>
+
+<!-- ============================================================== -->
+<section id="converter" data-title="Subtitle Converter">
+<h2>Subtitle Converter</h2>
+<p class="lead">Converts subtitle files from one format to another, many at once. Blu-ray and DVD picture subtitles (.sup, .idx/.sub, or a film's own tracks) are read with OCR.</p>
+<figure><img src="images/converter.jpg" alt="The Subtitle Converter"><figcaption>The Subtitle Converter: the settings on the left,
+the files and their results on the right.</figcaption></figure>
+<ol class="steps">
+  <li><b>Add the files:</b> Add Files..., drop them on the list, or <b>Add From the Film</b> for the open film's own subtitle tracks.</li>
+  <li><b>Choose the format.</b> The line under it says what that format keeps.</li>
+  <li><b>Press Convert.</b> Each file gets the same name with the new extension, beside it (or in the folder chosen with Change...).
+      <b>Abort</b> stops it; files already done are kept.</li>
+</ol>
+<table>
+  <tr><th>Format</th><th>Reads</th><th>Writes</th><th>Keeps</th></tr>
+  <tr><td>SRT (.srt)</td><td>Yes</td><td>Yes</td><td>Italic, bold, underline</td></tr>
+  <tr><td>ASS (.ass)</td><td>Yes</td><td>Yes</td><td>Everything</td></tr>
+  <tr><td>SSA (.ssa)</td><td>Yes</td><td>Yes</td><td>Most styling</td></tr>
+  <tr><td>WebVTT (.vtt)</td><td>Yes</td><td>Yes</td><td>Italic, bold, underline</td></tr>
+  <tr><td>TTML / DFXP</td><td>Yes</td><td>Yes</td><td>Italic, bold, underline</td></tr>
+  <tr><td>MicroDVD (.sub)</td><td>Yes</td><td>Yes</td><td>Italic, bold, underline (needs the frame rate)</td></tr>
+  <tr><td>MPL2 (.txt)</td><td>Yes</td><td>Yes</td><td>No styling</td></tr>
+  <tr><td>SAMI (.smi)</td><td>Yes</td><td>No</td><td></td></tr>
+  <tr><td>Plain text (.txt)</td><td>No</td><td>Yes</td><td>The words only, no times</td></tr>
+  <tr><td>Blu-ray (.sup)</td><td>Yes, with OCR</td><td>Never</td><td>The words and times; not italics</td></tr>
+  <tr><td>DVD VobSub (.idx/.sub)</td><td>Yes, with OCR</td><td>Never</td><td>The words and times; not italics</td></tr>
+</table>
+<ul>
+  <li><b>Nothing is written over.</b> If the name is taken, "Converted" is added to it.</li>
+  <li><b>ASS style:</b> <b>Toolbox default</b> is white Arial with a black outline near the bottom; <b>No style</b> leaves the look to the player.</li>
+  <li><b>What's lost is shown</b> in amber in the Result column (positions, colours, karaoke).</li>
+  <li><b>OCR language:</b> the languages installed in Windows. More can be added in Windows Settings, Time &amp; language.</li>
+  <li><b>A DVD film's own subtitles</b> (a VOB, or an MKV made from a DVD): <b>Add From the Film</b>, then Convert. A whole film
+      takes about 15 seconds, and the lines keep the disc's own timing, so they fit the film with no drift fixing.
+      A VOB's tracks have no names: they're Track 1, Track 2 and so on. Try one, and set the OCR language to match.</li>
+</ul>
+</section>
+
+<!-- ============================================================== -->
+<section id="saving" data-title="Saving">
+<h2>Saving</h2>
+<p>The SRT you opened and the film itself are <b>never</b> written over. Everything is saved as a new file.</p>
+<table>
+  <tr><th>Save</th><th>What you get</th></tr>
+  <tr><td><b>Save as a New SRT...</b> <kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>A new SRT with the timing (and edits) as they are now.
+      Named for what was done: <code>[Sync re-Timed]</code>, <code>[Drift re-Timed]</code>, <code>[Fine re-Timed]</code> (lines timed
+      by hand), <code>[Super-Fine re-Timed]</code> (<a href="#fine-timing">Fine Timing</a>) or <code>[Edited]</code>.
+      A file saved again without changes keeps its own name.</td></tr>
+  <tr><td><b>Save SRT</b> <kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Into the file saved last, with no questions. The first time, it's Save as a New SRT.</td></tr>
+  <tr><td><b>Save in Another Format</b></td><td>File menu, or the Subtitle Editor: ASS, SSA, WebVTT, TTML, MicroDVD, MPL2, plain text.</td></tr>
+  <tr><td><b>Save Video with Embedded SRT...</b></td><td>A copy of the film, <code>Film [SBT].mp4</code>, with the subtitles inside as an
+      English track, on by default. The picture and sound are copied, not re-encoded: seconds, not minutes. When it's saved, a window says so (Enter or <b>Done</b> closes it) and offers <b>Go to Advanced Timing</b>: if a few lines are still out, time them one by one in <a href="#advanced">Advanced Timing Adjustments</a> and save the video again.
+      The film's own subtitle tracks are left out. Saving a <code>[SBT]</code> film again replaces it, once the new copy is complete.</td></tr>
+  <tr><td><b>Hearing impaired (SDH)</b><br>(the tick-box under the preview)</td><td>For subtitles that describe sounds too, e.g. <i>[DOOR CREAKS]</i>. While it's ticked, <b>Save Video with Embedded SRT</b> gives the track the Hearing Impaired flag, so Plex and Jellyfin show an <b>SDH</b> badge, and names it "English (SDH)" for players that don't read the flag. It's ticked for you when the file's name says SDH or CC, or its lines describe sounds in [brackets]. Untick it if that's wrong.</td></tr>
+  <tr><td><b>Show Subtitle Band</b><br>(the tick-box under the preview)</td><td>While it's ticked, <b>Save Video with Embedded SRT</b> adds the band too, after asking, because the picture has to be re-encoded. Untick it for the usual quick save. <b>Why:</b> on wide-format films such as CinemaScope, the picture is short and wide, so subtitles at its foot can feel intrusive, sitting over faces and action. The band gives them a place of their own under the picture. The new copy, <code>Film [SBT+].mp4</code> (or <code>.mkv</code>, the same kind as the film), has the picture at the top and a dark perforated band under it for the subtitles to fall on. Any black bars are trimmed off first, and a film with no bars works too.
+      <br><b>MKV or MP4:</b> in an <b>MKV</b>, the subtitles are set to a size that fits the band and are centred in it, one line or two. In an <b>MP4</b>, VLC chooses where they go, so they sit a little high in the band; the Toolbox sizes them so they stay inside it on any shape of film. For centred subtitles, choose MKV in the Save dialog. The preview shows them as the kind Save offers first will.
+      A narrower film can have the band as well, but its picture has to shrink to make room on a 16:9 screen, and the question says by how much. The preview shows the band as you work, so you see how the film will look.
+      Before it asks, the Toolbox times a few seconds of the film, so the question says roughly how long the save will take on your PC (Cromwell, 2 hours 20 minutes, took about half an hour). The panel shows how far it's got (the time left appears after the first minute), and <b>Abort</b> stops it. The sound is copied, and the film you started from isn't changed.</td></tr>
+</table>
+<figure><img src="images/band.jpg" alt="The Subtitle Band in the preview"><figcaption>Show Subtitle Band ticked: a CinemaScope scene with its black bars trimmed off, the band under the picture, and the subtitles sitting in the band instead of over the picture.</figcaption></figure>
+<ul>
+  <li>The save buttons are <b>orange</b> until the subtitles as they are now are saved, then <b>green with a tick</b>.
+      Any change turns them orange again.</li>
+  <li>Close, Close Project and opening other files ask first if something isn't saved.</li>
+  <li>An AVI, WMV, TS or DVD file (VOB, MPG) can't hold text subtitles, so Save Video saves those as MKV.</li>
+</ul>
+<div class="tip"><b>Subtitles off when you play the film in VLC?</b> The subtitle track is marked English and on by default,
+but VLC doesn't act on that in MP4 files until it's told which language you want. Once, in VLC: <b>Tools &gt; Preferences &gt;
+Subtitles / OSD</b>, set <b>Preferred subtitle language</b> to <code>eng,en</code> (the language codes, not the word "English"),
+press <b>Save</b>, then close and reopen VLC. From then on it shows the English subtitles of every film by itself.</div>
+</section>
+
+<!-- ============================================================== -->
+<section id="menus" data-title="The menus">
+<h2>The menus</h2>
+<p>Every function is in the menus, with its key beside it. <kbd>Alt</kbd> and the first letter opens a menu
+(<kbd>Alt</kbd>+<kbd>F</kbd>, <kbd>E</kbd>, <kbd>V</kbd>, <kbd>P</kbd>, <kbd>T</kbd>, <kbd>W</kbd>, <kbd>H</kbd>; Tools is <kbd>Alt</kbd>+<kbd>O</kbd>).</p>
+<ul>
+  <li><b>Greyed items</b> can't be used yet: Play needs a film, Save needs subtitles, Apply Correction needs a measured drift.</li>
+  <li><b>Items take you to their workspace.</b> Measure Drift opens Automatic Timing, Transcribe opens Whisper, Play opens the film.</li>
+  <li><b>Line edits</b> (Split, Merge, Delete, Undo) work in Advanced Timing if it's showing, else in the Subtitle Editor.
+      With no line chosen, they use the line at the playhead (Delete never does).</li>
+</ul>
+<table>
+  <tr><th>Menu</th><th>What's in it</th></tr>
+  <tr><td><b>File</b></td><td>Open Video, Open Subtitles, Open Recent, Close Project; Save SRT, Save as a New SRT, Save in Another Format, Save Video with Embedded SRT; Exit</td></tr>
+  <tr><td><b>Edit</b></td><td>Undo, Redo; Find and Replace, Sentence Case, Spell Check, Fix Music Marks; Split, Split (Same Words, in Advanced Timing), Merge, Delete, Italic, Add a Line Before, Add a Line After, Add a Line at the Playhead; Next / Previous Problem, Delete Broken Lines</td></tr>
+  <tr><td><b>View</b></td><td>The six workspaces; Show Subtitles in the Preview; Problems Only</td></tr>
+  <tr><td><b>Play</b></td><td>Play / Pause; Go to the Start (Home); back / forward 1 second, 10 seconds, 1 frame; Previous / Next Line; Go to a Time; Play the Chosen Line</td></tr>
+  <tr><td><b>Timing</b></td><td>Move Every Line; Reset the Timing to Zero; Find Timing; Measure Drift, Apply / Undo Correction; Fine Timing (Whisper), Undo Fine Timing; Start / End the Line at the Playhead; Ripple</td></tr>
+  <tr><td><b>Tools</b></td><td>Transcribe with Whisper, Save Transcribed SRT, Edit the Words; Cross-check, Save Corrected SRT; Add Files to Convert, Convert</td></tr>
+  <tr><td><b>Web Resources</b></td><td>Websites to download subtitles from, opened in your web browser: OpenSubtitles, MovieSubtitles, SubtitleCat, YTS Subs, SubDL, iSubtitles, Subf2m, SRT Files</td></tr>
+  <tr><td><b>Help</b></td><td>Help Contents; Keyboard Shortcuts; FFmpeg Info, Save a Problem Report; About</td></tr>
+</table>
+</section>
+
+<!-- ============================================================== -->
+<section id="keys" data-title="Keyboard shortcuts">
+<h2>Keyboard shortcuts</h2>
+<h3>Everywhere</h3>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td><kbd>F1</kbd></td><td>This help, at the workspace you're in</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>O</kbd></td><td>Open a film</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>L</kbd></td><td>Open subtitles</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>W</kbd></td><td>Close Project</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>S</kbd></td><td>Save SRT (into the file saved last)</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Shift</kbd>+<kbd>S</kbd></td><td>Save as a New SRT</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>1</kbd> &hellip; <kbd>6</kbd></td><td>The six workspaces</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>F</kbd></td><td>Find and Replace (opens the Subtitle Editor)</td></tr>
+  <tr><td><kbd>F5</kbd></td><td>Transcribe (Whisper &amp; Cross-check)</td></tr>
+  <tr><td><kbd>F7</kbd></td><td>Spell Check (opens the Subtitle Editor)</td></tr>
+</table>
+<h3>The film (in the workspaces with the preview)</h3>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td><kbd>Space</kbd></td><td>Play / Pause</td></tr>
+  <tr><td><kbd>Home</kbd></td><td>Back to the very start of the film (Advanced Timing too)</td></tr>
+  <tr><td><kbd>End</kbd></td><td>To the very end of the film (Advanced Timing too)</td></tr>
+  <tr><td><kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Back / forward 1 second</td></tr>
+  <tr><td><kbd>[</kbd> <kbd>]</kbd></td><td>Previous / next line</td></tr>
+</table>
+<h3>Advanced Timing Adjustments</h3>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Move the chosen line a frame</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>&larr;</kbd> <kbd>&rarr;</kbd></td><td>Move it 100 ms</td></tr>
+  <tr><td><kbd>I</kbd> / <kbd>O</kbd></td><td>Start / end it at the playhead</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>Split it / merge it with the next</td></tr>
+  <tr><td><kbd>S</kbd> or <kbd>Insert</kbd></td><td>Split the line under the mouse, or the chosen line, in half: two copies, same words</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Delete it; the lines after move up into the gap</td></tr>
+  <tr><td><kbd>Backspace</kbd></td><td>Delete it; the others keep their times</td></tr>
+  <tr><td><kbd>R</kbd></td><td>Ripple on / off</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo / redo</td></tr>
+  <tr><td>Mouse wheel</td><td>Zoom the timeline (<kbd>Shift</kbd>: scroll)</td></tr>
+</table>
+<h3>Subtitle Editor</h3>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td><kbd>Enter</kbd> / <kbd>F2</kbd> / double-click</td><td>Type the chosen line's words</td></tr>
+  <tr><td><kbd>Enter</kbd> (while typing)</td><td>Keep them, and open the next line</td></tr>
+  <tr><td><kbd>Shift</kbd>+<kbd>Enter</kbd></td><td>A second row</td></tr>
+  <tr><td><kbd>Tab</kbd> / <kbd>Esc</kbd></td><td>Keep them / put them back</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Up</kbd> / <kbd>Down</kbd></td><td>The line before / after</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>B</kbd> / <kbd>Ctrl</kbd>+<kbd>M</kbd></td><td>Split (at the cursor) / merge with the next</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>I</kbd></td><td>Italics on / off</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Play the line</td></tr>
+  <tr><td><kbd>Delete</kbd></td><td>Delete the chosen lines (in the list)</td></tr>
+  <tr><td><kbd>Insert</kbd></td><td>Add a new line above the chosen one</td></tr>
+  <tr><td><kbd>I</kbd> / <kbd>O</kbd></td><td>Start / end the line at the playhead</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Z</kbd> / <kbd>Ctrl</kbd>+<kbd>Y</kbd></td><td>Undo / redo</td></tr>
+</table>
+<h3>Whisper &amp; Cross-check</h3>
+<table>
+  <tr><th>Key</th><th>Does</th></tr>
+  <tr><td><kbd>F5</kbd></td><td>Transcribe</td></tr>
+  <tr><td><kbd>Space</kbd> / double-click</td><td>Use / don't use a correction (in the review list)</td></tr>
+  <tr><td><kbd>Enter</kbd> / <kbd>Ctrl</kbd>+<kbd>Enter</kbd></td><td>Listen to the line</td></tr>
+  <tr><td><kbd>Ctrl</kbd>+<kbd>Up</kbd> / <kbd>Down</kbd></td><td>Edit the Words: the line before / after</td></tr>
+</table>
+</section>
+
+<!-- ============================================================== -->
+<section id="recovery" data-title="Recovery after a crash">
+<h2>Recovery after a crash</h2>
+<p>While the timing isn't saved, the Toolbox keeps a copy as you go (within 2 seconds of each change). If the app or the PC goes down,
+the next start offers it back:</p>
+<ul>
+  <li><b>Yes:</b> the film and subtitles open with the timing as it was, shown as not saved. Check it, then save.</li>
+  <li><b>No:</b> the copy is set aside in <code>Recovery\Set aside</code>, so it's not offered again but not lost either.</li>
+</ul>
+<p>It's cleared once the work is saved, or let go on purpose. Undo steps, drift reference points and Whisper's unsaved work don't come back.</p>
+</section>
+
+<!-- ============================================================== -->
+<section id="ffmpeg-info" data-title="FFmpeg Info">
+<h2>FFmpeg Info</h2>
+<p>The Toolbox does its work with two other programs, <b>FFmpeg</b> and <b>FFprobe</b>. <b>Help &gt; FFmpeg Info</b> shows
+which ones are being used and whether they have everything needed. It takes a few seconds to check.</p>
+<p>The line at the top is <b>green</b> when all is well, and <b>amber</b> when something is missing.</p>
+<table>
+  <tr><th>Page</th><th>What it shows</th></tr>
+  <tr><td><b>Summary</b></td><td>FFmpeg and FFprobe found or not, where they are and their versions; anything missing; which graphics card (GPU) encoders work on this PC; the computer's details</td></tr>
+  <tr><td><b>Build</b></td><td>The version, licence, libraries and the settings FFmpeg was built with</td></tr>
+  <tr><td><b>Encoders</b></td><td>Every format FFmpeg can write. Type in the search box to find one, e.g. 264 or aac</td></tr>
+  <tr><td><b>Decoders</b></td><td>Every format FFmpeg can read, with the same search box</td></tr>
+</table>
+<ul>
+  <li><b>Copy Report</b> copies all four pages, ready to paste into an email.</li>
+  <li><b>Open FFmpeg Folder</b> shows the folder FFmpeg is in.</li>
+</ul>
+<div class="note"><b>"Not available" beside a GPU encoder</b> is normal: it only works with that make and model of graphics card.</div>
+</section>
+
+<!-- ============================================================== -->
+<section id="problem-report" data-title="Save a Problem Report">
+<h2>Save a Problem Report</h2>
+<p>If something goes wrong, <b>Help &gt; Save a Problem Report</b> gathers the details we need into one zip file.
+<b>Nothing is sent</b>: you save the file, then send it to us yourself.</p>
+<ol>
+  <li>Choose <b>Help &gt; Save a Problem Report</b>.</li>
+  <li>Type what went wrong: what you did, and what happened.</li>
+  <li>Read the report in the box below, if you like.</li>
+  <li>Press <b>Save Report</b>. It offers your Desktop.</li>
+  <li>Send us that zip file, for example attached to an email. <b>Open Its Folder</b> shows where it is.</li>
+</ol>
+<p><b>What it holds:</b> what you typed; the memory and free disk space; the <a href="#ffmpeg-info">FFmpeg Info</a> details;
+FFmpeg's results from saving films; program errors; and your settings, what's open, and a short list of recent actions.</p>
+<p><b>What it leaves out:</b> films, subtitle files and subtitle words. User and computer names and email addresses are always removed.
+Film and folder names are hidden too, unless you untick <b>Hide film and folder names</b>.</p>
+<div class="note"><b>Check what you type:</b> a film's title written in "What went wrong?" may not be hidden.</div>
+<p>The Toolbox keeps recent errors and FFmpeg results in a <code>Problem Report Logs</code> folder beside the app, so they are still
+there after a crash. It's best to save the report soon after the problem happens.</p>
+</section>
+
+<!-- ============================================================== -->
+<section id="trouble" data-title="Troubleshooting">
+<h2>Troubleshooting</h2>
+<table>
+  <tr><th>Problem</th><th>Try</th></tr>
+  <tr><td>Everything's greyed</td><td>Open a film (<kbd>Ctrl</kbd>+<kbd>O</kbd>) and its subtitles (<kbd>Ctrl</kbd>+<kbd>L</kbd>). Play needs a film; most else needs subtitles.</td></tr>
+  <tr><td>In step in places, far out in others</td><td>The subtitles were made for another edit of the film. Use <a href="#retime">Retime the Online File</a>.</td></tr>
+  <tr><td><code>J'</code> or <code>J"</code> in the captions</td><td>A misread &#9834;. <a href="#editor-music">Fix Music Marks</a> in the Subtitle Editor.</td></tr>
+  <tr><td>"ffmpeg missing" (red chip)</td><td>Keep <code>ffmpeg.exe</code> and <code>ffprobe.exe</code> beside the EXE. The EXE's folder must stay together.</td></tr>
+  <tr><td>Measure Drift finds nothing</td><td>The subtitles may be for another cut, damaged, or the film mostly music. Try your own points, or Whisper.</td></tr>
+  <tr><td>Find Timing isn't sure</td><td>It needs a lot of talking: a whole film, not a short clip.</td></tr>
+  <tr><td>The subtitles are still out in places after correcting</td><td>Look at the chart's shape (<a href="#automatic">Reading the chart</a>). Try The drift is: Uneven, use Fine Timing, or fix single lines in Advanced Timing.</td></tr>
+  <tr><td>Whisper invents lines in quiet parts</td><td>Use a bigger model (medium), and choose the language instead of Auto-detect.</td></tr>
+  <tr><td>Whisper can't transcribe</td><td>The <b>Whisper Pack</b> folder must be beside the EXE (or one or two folders up).</td></tr>
+  <tr><td>"Whisper ran on the processor"</td><td>The pack doesn't suit the graphics card: see <a href="#whisper-packs">Which Whisper Pack?</a></td></tr>
+  <tr><td>A Blu-ray or DVD track can't be used</td><td>They're pictures. Both can be read into an SRT with OCR in the <a href="#converter">Converter</a> (Add From the Film).</td></tr>
+  <tr><td>Lines marked "broken"</td><td>Bogus entries, often from a transcription. <b>Delete Broken Lines</b> in the <a href="#editor-checks">Subtitle Editor</a>.</td></tr>
+  <tr><td>Something else goes wrong</td><td><a href="#problem-report">Save a Problem Report</a> and send it to us.</td></tr>
+</table>
+</section>
+
+<!-- ============================================================== -->
+<section id="about" data-title="About">
+<h2>About</h2>
+<p><b>JJ's Subtitle Toolbox</b> 1.0, by JELLY-JAZZ SOFTWARE. Free, and brought to you by JELLY JAZZ.</p>
+<p>If it's useful to you, you can buy us a coffee: <b>Help &gt; About</b> has the link (paypal.me/jellyjazzsoftware). Entirely optional.</p>
+<p>Built with Python, CustomTkinter, FFmpeg, OpenAI Whisper, pysubs2 and Windows' own OCR.</p>
+</section>
+
+</main>
+
+<script>
+// The contents, from the sections and their h3s; search; and the section in view marked.
+(function () {
+  var toc = document.getElementById("toc"), sections = document.querySelectorAll("main section");
+  sections.forEach(function (s) {
+    var li = document.createElement("li"), a = document.createElement("a");
+    a.href = "#" + s.id; a.textContent = s.dataset.title; li.appendChild(a); li.dataset.section = s.id;
+    var subs = s.querySelectorAll("h3[id]");
+    if (subs.length) {
+      var ul = document.createElement("ul");
+      subs.forEach(function (h) {
+        var l2 = document.createElement("li"), a2 = document.createElement("a");
+        a2.href = "#" + h.id; a2.textContent = h.textContent; l2.appendChild(a2); ul.appendChild(l2);
+      });
+      li.appendChild(ul);
+    }
+    toc.appendChild(li);
+    var top = document.createElement("a"); top.href = "#welcome"; top.className = "top"; top.textContent = "▲ top";
+    if (s.id !== "welcome") s.insertBefore(top, s.firstChild);
+  });
+
+  var input = document.getElementById("search"), found = document.getElementById("found");
+  function clearMarks() {
+    document.querySelectorAll("main mark").forEach(function (m) { m.replaceWith(document.createTextNode(m.textContent)); });
+    document.querySelectorAll("main section").forEach(function (s) { s.normalize(); });
+  }
+  function markIn(node, word) {
+    var walker = document.createTreeWalker(node, NodeFilter.SHOW_TEXT, null), hits = [], t;
+    while ((t = walker.nextNode())) {
+      if (t.parentNode.closest("script, style, .top")) continue;
+      if (t.nodeValue.toLowerCase().indexOf(word) >= 0) hits.push(t);
+    }
+    hits.forEach(function (t) {
+      var text = t.nodeValue, low = text.toLowerCase(), frag = document.createDocumentFragment(), i = 0, j;
+      while ((j = low.indexOf(word, i)) >= 0) {
+        frag.appendChild(document.createTextNode(text.slice(i, j)));
+        var m = document.createElement("mark"); m.textContent = text.slice(j, j + word.length); frag.appendChild(m);
+        i = j + word.length;
+      }
+      frag.appendChild(document.createTextNode(text.slice(i)));
+      t.replaceWith(frag);
+    });
+  }
+  input.addEventListener("input", function () {
+    clearMarks();
+    var word = input.value.trim().toLowerCase(), shown = 0;
+    sections.forEach(function (s) {
+      var hit = !word || s.textContent.toLowerCase().indexOf(word) >= 0;
+      s.classList.toggle("hidden", !hit);
+      toc.querySelector('[data-section="' + s.id + '"]').classList.toggle("hidden", !hit);
+      if (hit) { shown++; if (word) markIn(s, word); }
+    });
+    found.textContent = word ? (shown ? shown + " section" + (shown === 1 ? "" : "s") + " with “" + input.value.trim() + "”"
+                                      : "Nothing found") : "";
+  });
+  input.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") { input.value = ""; input.dispatchEvent(new Event("input")); }
+    if (e.key === "Enter") { var m = document.querySelector("main mark"); if (m) m.scrollIntoView({block: "center"}); }
+  });
+
+  var links = toc.querySelectorAll("a");
+  function here() {
+    var best = null;
+    document.querySelectorAll("main section:not(.hidden), main h3[id]").forEach(function (el) {
+      if (el.getBoundingClientRect().top < 120) best = el.id;
+    });
+    links.forEach(function (a) { a.classList.toggle("here", a.getAttribute("href") === "#" + best); });
+  }
+  window.addEventListener("scroll", here, {passive: true});
+  here();
+
+  // Opened at a section (F1 in the app): the browser jumps there before the pictures have their
+  // height, so it lands too high. Go there again once everything has loaded.
+  function goToSection() {
+    var id = decodeURIComponent(location.hash.slice(1)), el = id && document.getElementById(id);
+    if (el) el.scrollIntoView({behavior: "instant", block: "start"});
+    here();
+  }
+  if (location.hash) {
+    window.addEventListener("load", function () { goToSection(); setTimeout(goToSection, 250); });
+  }
+})();
+</script>
+</body>
+</html>
