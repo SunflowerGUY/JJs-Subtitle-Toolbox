@@ -1,0 +1,6 @@
+# Tell GitHub's language detector these are not source code,
+# so the repository shows as Python, not HTML.
+*.html linguist-detectable=false
+*.html linguist-documentation
+docs/** linguist-documentation
+HELP/** linguist-documentation
