@@ -68,6 +68,7 @@ import toolbox_music as tm
 import toolbox_convert as tc
 import toolbox_ocr as tocr
 import toolbox_drift as td
+import toolbox_sound as ts   # the sound on the film's clock, and damaged files (1.1)
 from toolbox_tabs import RainbowTabs
 # v0.4 (Adrian, 6 Nov 2026): Measure Drift settles each correction on the lines' first second,
 # not their whole length, which left them 0.29 s early against Adrian's hand timing.
@@ -91,7 +92,7 @@ except ImportError:
 
 
 APP_NAME = "JJ's Subtitle Toolbox"   # "JJ's" added (Adrian, 5 Nov 2026)
-APP_VERSION = "1.0.W"
+APP_VERSION = "1.1.L"
 def _build_date():
     """The EXE's own date (or the script's, run as a script), so it never needs typing in
     (Adrian, 2 Nov 2026: the title still said 30 October after later builds)."""
@@ -276,7 +277,7 @@ def match_speech(ffmpeg, film, track, cues, reach=60.0, on_start=None, pan=None)
     so the speech in the centre channel isn't buried by music and effects from
     the other five (Back to the Future in 5.1 gave no clear match without it)."""
     cmd = [ffmpeg, "-hide_banner", "-v", "error", "-i", film, "-map", f"0:a:{track}", "-vn",
-           "-ac", "1", "-af", (pan + "," if pan else "") + "highpass=f=300,lowpass=f=3000,aresample=8000,"
+           "-ac", "1", "-af", ts.KEEP_TIME + "," + (pan + "," if pan else "") + "highpass=f=300,lowpass=f=3000,aresample=8000,"
            "aeval=val(0)*val(0),lowpass=f=40,aresample=100", "-f", "f32le", "-"]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                             stdin=subprocess.DEVNULL, **SUBPROCESS_WINDOW_KWARGS)
@@ -2701,6 +2702,11 @@ class SubtitleToolbox(ctk.CTk, *((TkinterDnD.DnDWrapper,) if TkinterDnD else ())
             colour = AMBER
         if model is not None and model.cuts:
             colour = AMBER
+        damage = ts.known(self._vid["path"]) if has_film else None
+        if damage:     # its own result (16 Dec 2026), whatever the timing shows
+            head = (head + ", and the video file is damaged") if head else "The video file is incomplete or damaged"
+            detail = [ts.describe(damage)] + detail
+            colour = AMBER
         w["head"].configure(text=head, text_color=colour)
         w["detail"].configure(text="\n".join(detail), text_color=TEXT if model is not None else MUTED)
         # Uneven suits it only when the points really wander; judged on the straight-line fit.
@@ -2910,12 +2916,17 @@ class SubtitleToolbox(ctk.CTk, *((TkinterDnD.DnDWrapper,) if TkinterDnD else ())
                         _count, names = tw.probe_channels(self._ffmpeg_path, self._ffprobe_path, film, 0,
                                                           SUBPROCESS_WINDOW_KWARGS)
                         pan = tw.build_downmix("dialogue", names)
-                    rhythm = td.speech_rhythm(self._ffmpeg_path, film, 0, keep, pan, SUBPROCESS_WINDOW_KWARGS)
+                    errors = []
+                    rhythm = td.speech_rhythm(self._ffmpeg_path, film, 0, keep, pan, SUBPROCESS_WINDOW_KWARGS,
+                                              errors.append)
                     if job["stop"]:
                         rhythm = None
                     elif rhythm is None:
                         raise td.DriftError("The film's sound couldn't be read, or is too short to measure.")
                     sp = td.Speech(rhythm) if rhythm is not None else None
+                    if rhythm is not None:
+                        ts.remember(film, ts.check(self._ffprobe_path, film, "".join(errors),
+                                                   run_kwargs=SUBPROCESS_WINDOW_KWARGS))
                 points, retried = (None, "") if sp is None else td.measure_best(sp, cues, duration, progress, lambda: job["stop"])
                 result = (sp, points, retried)
             except (OSError, subprocess.SubprocessError, ValueError, td.DriftError) as exc:
@@ -2953,7 +2964,7 @@ class SubtitleToolbox(ctk.CTk, *((TkinterDnD.DnDWrapper,) if TkinterDnD else ())
                 self._refresh_all()
                 speech = td.np.diff(sp_done.prefix) if sp_done is not None else None
                 self._dev_drift("measure drift", seconds=took, speech=self._devlog.keep_speech(film, speech),
-                                retried=retried or None)
+                                retried=retried or None, damaged=ts.known(film))
             self._run_on_main(finish)
         threading.Thread(target=worker, daemon=True).start()
 
@@ -4215,8 +4226,13 @@ class SubtitleToolbox(ctk.CTk, *((TkinterDnD.DnDWrapper,) if TkinterDnD else ())
                     self._run_on_main(lambda: self._adv_take_sound(film, got_peaks, None,
                                                                    "Reading the speech..."))
                 if rhythm is None and not job["stop"]:
-                    got_rhythm = td.speech_rhythm(self._ffmpeg_path, film, 0, keep, pan, SUBPROCESS_WINDOW_KWARGS)
+                    errors = []
+                    got_rhythm = td.speech_rhythm(self._ffmpeg_path, film, 0, keep, pan, SUBPROCESS_WINDOW_KWARGS,
+                                                  errors.append)
                     tl.keep_cached(film, 0, "speech", got_rhythm)
+                    if got_rhythm is not None and not job["stop"]:
+                        ts.remember(film, ts.check(self._ffprobe_path, film, "".join(errors),
+                                                   run_kwargs=SUBPROCESS_WINDOW_KWARGS))
             except (OSError, subprocess.SubprocessError, ValueError) as exc:
                 print(f"timeline sound: {exc}", file=sys.stderr)
 
@@ -7351,7 +7367,7 @@ class SubtitleToolbox(ctk.CTk, *((TkinterDnD.DnDWrapper,) if TkinterDnD else ())
         start = max(0.0, start - 0.3)
         length = end + 0.4 - start
         cmd = [self._ffmpeg_path, "-hide_banner", "-v", "error", "-ss", f"{start:.3f}", "-i", self._vid["path"],
-               "-t", f"{length:.3f}", "-map", "0:a:0", "-vn", "-sn", "-dn",
+               "-t", f"{length:.3f}", "-map", "0:a:0", "-vn", "-sn", "-dn", "-af", ts.KEEP_TIME,
                "-ac", "2", "-ar", str(SoundStream.RATE), "-f", "s16le", "-"]
         try:
             self._line_sound = SoundStream(cmd)
@@ -9719,7 +9735,7 @@ class SubtitleToolbox(ctk.CTk, *((TkinterDnD.DnDWrapper,) if TkinterDnD else ())
         sound = None
         if self._vid["audio"]:
             sound_cmd = [self._ffmpeg_path, "-hide_banner", "-v", "error", "-ss", f"{seconds:.3f}", "-i", path,
-                         "-t", f"{length:.3f}", "-map", "0:a:0", "-vn", "-sn", "-dn",
+                         "-t", f"{length:.3f}", "-map", "0:a:0", "-vn", "-sn", "-dn", "-af", ts.KEEP_TIME,
                          "-ac", "2", "-ar", str(SoundStream.RATE), "-f", "s16le", "-"]
             try:
                 sound = SoundStream(sound_cmd)

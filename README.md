@@ -1,6 +1,6 @@
 # JJ's Subtitle Toolbox
 
-**Version 1.0.W** — 11 December 2026. See [CHANGELOG.md](CHANGELOG.md) for the full notes and every change.
+**Version 1.1.W** — 16 December 2026. See [CHANGELOG.md](CHANGELOG.md) for the full notes and every change.
 
 **Fix subtitles that are out of time with the film.** A film preview for working on subtitles: it measures how far the timing is out, corrects it, and can make a new SRT from the film's own speech. **No video editing.**
 
@@ -60,14 +60,14 @@ Tested: the CPU pack (about 100 seconds) and, in the built EXE, the GTX pack (2.
 
 ```
 pip install customtkinter pillow numpy pysubs2 tkinterdnd2
-python "SUBTITLE TOOLBOX_v1-0-W.py"
+python "SUBTITLE TOOLBOX_v1-1-W.py"
 ```
 
 Reading Blu-ray subtitles also needs `opencv-python` and Windows' OCR for Python (`winrt-Windows.Media.Ocr`, `winrt-Windows.Graphics.Imaging`, `winrt-Windows.Storage.Streams`, `winrt-Windows.Globalization`). From source, the Toolbox looks for FFmpeg and FFprobe beside the script. Whisper comes from a Whisper Pack, or from Python's own `openai-whisper`.
 
 To build the EXE yourself, double-click `build.bat` (if there is more than one script, it asks which). Making a Whisper Pack is `make_whisper_pack.bat`. Details are in [CHANGELOG.md](CHANGELOG.md).
 
-The Linux copy, `SUBTITLE TOOLBOX_v1-0-L.py`, is the same code with a Linux version tag (1.0.L). It is less tested than the Windows one. The Whisper Pack and the **Get Whisper...** button are Windows only, so on Linux the Toolbox tells you to install Whisper with `pip install openai-whisper`.
+The Linux copy, `SUBTITLE TOOLBOX_v1-1-L.py`, is the same code with a Linux version tag (1.1.L). It is less tested than the Windows one. The Whisper Pack and the **Get Whisper...** button are Windows only, so on Linux the Toolbox tells you to install Whisper with `pip install openai-whisper`.
 
 ## Requirements
 

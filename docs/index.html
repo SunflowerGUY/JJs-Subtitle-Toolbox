@@ -14,7 +14,7 @@
 
 <!-- The help for JJ's Subtitle Toolbox (5 Nov 2026). Edit this file, then run make_help.py:
      it puts the pictures inside and writes "Subtitle Toolbox Help.html" beside the app.
-     1.0 is filled in from the newest script. -->
+     1.1 is filled in from the newest script. -->
 <style>
 :root {
   --bg: #0b1020; --card: #151c33; --card2: #1b2445; --inset: #0f1529; --border: #2a3458;
@@ -94,7 +94,7 @@ nav a.dl:hover { text-decoration: none; filter: brightness(1.1); }
 
 <nav>
   <div class="brand">JJ's Subtitle Toolbox</div>
-  <div class="ver">Help for version 1.0</div>
+  <div class="ver">Help for version 1.1</div>
   <a class="dl" href="https://github.com/SunflowerGUY/JJs-Subtitle-Toolbox/releases/latest">Download</a>
   <input id="search" type="search" placeholder="Search the help..." autocomplete="off">
   <div class="found" id="found"></div>
@@ -290,6 +290,9 @@ but now and then a line ends up a little further out. Click the chart above or b
   <tr><td><b>Jumps</b></td><td>A scene added or cut in one release. Each part gets its own offset; the jump is a red dashed line.</td></tr>
   <tr><td><b>A scene missing from this film</b></td><td>Your copy lacks a scene the subtitles have. Those lines are left out (Undo brings them back).
       One point of your own on the first line after the gap makes it exact.</td></tr>
+  <tr><td><b>The video file is damaged</b></td><td>The file is incomplete or has parts that can't be read (an unfinished download, for example).
+      The panel says where sound is missing. The timing allows for it, so it isn't taken for a missing scene, but picture and sound
+      break up there: get a complete copy before keeping a video saved from this one.</td></tr>
   <tr><td><b>Irregular</b></td><td>The points wander. Try <b>The drift is: Uneven</b> (see below).</td></tr>
   <tr><td><b>Part of the film has no lines</b></td><td>The file stops early or has a hole (shaded amber on the chart). Play that part to check.</td></tr>
 </table>
@@ -946,7 +949,7 @@ there after a crash. It's best to save the report soon after the problem happens
 <!-- ============================================================== -->
 <section id="about" data-title="About">
 <h2>About</h2>
-<p><b>JJ's Subtitle Toolbox</b> 1.0, by JELLY-JAZZ SOFTWARE. Free, and brought to you by JELLY JAZZ.</p>
+<p><b>JJ's Subtitle Toolbox</b> 1.1, by JELLY-JAZZ SOFTWARE. Free, and brought to you by JELLY JAZZ.</p>
 <p>If it's useful to you, you can buy us a coffee: <b>Help &gt; About</b> has the link (paypal.me/jellyjazzsoftware). Entirely optional.</p>
 <p>Built with Python, CustomTkinter, FFmpeg, OpenAI Whisper, pysubs2 and Windows' own OCR.</p>
 </section>
