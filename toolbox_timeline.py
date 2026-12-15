@@ -25,6 +25,8 @@ import tkinter.font as tkfont
 
 import numpy as np
 
+import toolbox_sound as ts
+
 from jj_stylish_dashboard_ctk import BG, CARD_2, INSET, BORDER, MUTED, BLUE, AMBER, UI_FONT
 
 PEAK_RATE = 100         # waveform values a second
@@ -49,7 +51,7 @@ SNAP_LINE = "#fde047"
 def _cache_path(film, track, kind):
     try:
         st = os.stat(film)
-        key = f"{os.path.normcase(os.path.abspath(film))}|{st.st_size}|{int(st.st_mtime)}|{track}|{kind}"
+        key = f"{os.path.normcase(os.path.abspath(film))}|{st.st_size}|{int(st.st_mtime)}|{track}|{kind}|2"   # 2: read on the film's clock (toolbox_sound, 16 Dec 2026)
     except OSError:
         return None
     folder = os.path.join(tempfile.gettempdir(), "Subtitle Toolbox", "Waveforms")
@@ -82,8 +84,7 @@ def waveform(ffmpeg, film, track=0, pan=None, on_start=None, run_kwargs=None):
     numpy float32), or None if it couldn't be read. Decoded at 4 kHz mono: plenty
     for a picture of the sound, and quick (about 20 s for a whole film)."""
     cmd = [ffmpeg, "-hide_banner", "-v", "error", "-i", film, "-map", f"0:a:{track}", "-vn", "-sn", "-dn"]
-    if pan:
-        cmd += ["-af", pan]
+    cmd += ["-af", ts.KEEP_TIME + ("," + pan if pan else "")]
     cmd += ["-ac", "1", "-ar", "4000", "-f", "s16le", "-"]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
                             stdin=subprocess.DEVNULL, **(run_kwargs or {}))

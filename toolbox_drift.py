@@ -22,6 +22,8 @@ import subprocess
 
 import numpy as np
 
+import toolbox_sound as ts
+
 STEP = 0.1          # the rhythm has a value every 0.1 s
 REACH = 120.0       # the whole-film search, seconds either way
 WINDOW_REACH = 30.0  # each stretch's search, around where the last one was
@@ -65,19 +67,21 @@ class DriftError(Exception):
 
 # ---------------------------------------------------------------- the speech
 
-def speech_rhythm(ffmpeg, film, track=0, on_start=None, pan=None, run_kwargs=None):
+def speech_rhythm(ffmpeg, film, track=0, on_start=None, pan=None, run_kwargs=None, on_errors=None):
     """The film's speech rhythm, 10 values a second (numpy), or None if the
     sound is too short to use. How: see match_speech in the Toolbox (from
     Little Freddy): the 300-3000 Hz band's loudness rising and falling 3-8
     times a second, its strength taken every 0.1 s, centred on its median."""
     cmd = [ffmpeg, "-hide_banner", "-v", "error", "-i", film, "-map", f"0:a:{track}", "-vn",
-           "-ac", "1", "-af", (pan + "," if pan else "") + "highpass=f=300,lowpass=f=3000,aresample=8000,"
+           "-ac", "1", "-af", ts.KEEP_TIME + "," + (pan + "," if pan else "") + "highpass=f=300,lowpass=f=3000,aresample=8000,"
            "aeval=val(0)*val(0),lowpass=f=40,aresample=100", "-f", "f32le", "-"]
-    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.DEVNULL,
+    proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE,
                             stdin=subprocess.DEVNULL, **(run_kwargs or {}))
     if on_start:
         on_start(proc)
-    out, _err = proc.communicate(timeout=3600)
+    out, err = proc.communicate(timeout=3600)
+    if on_errors:
+        on_errors(err.decode("utf-8", "replace"))
     if proc.returncode != 0 or len(out) < 4 * 6000:
         return None
     power = np.frombuffer(out[:len(out) // 4 * 4], dtype="<f4").astype(np.float64)

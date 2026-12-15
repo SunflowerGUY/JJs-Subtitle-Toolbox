@@ -19,6 +19,8 @@ import inspect
 import importlib.util
 import subprocess
 
+import toolbox_sound as ts
+
 
 # ---------------------------------------------------------------- the Whisper Pack
 
@@ -252,9 +254,9 @@ def load_audio(ffmpeg, ffprobe, path, track, mode, cleanup, run_kwargs, on_proc=
     pan = build_downmix(mode, names)
     cmd = [ffmpeg, "-nostdin", "-hide_banner", "-v", "error", "-threads", "0", "-i", path,
            "-map", f"0:a:{track}", "-vn", "-sn", "-dn"]
-    filters = [f for f in (pan, CLEANUP_FILTERS[cleanup]) if f]  # surround first, then clean-up
-    if filters:
-        cmd += ["-af", ",".join(filters)]
+    # silence where sound is missing first, then surround, then clean-up
+    filters = [f for f in (ts.KEEP_TIME, pan, CLEANUP_FILTERS[cleanup]) if f]
+    cmd += ["-af", ",".join(filters)]
     cmd += ["-ac", "1", "-ar", str(SAMPLE_RATE), "-f", "s16le", "-acodec", "pcm_s16le", "-"]
     proc = subprocess.Popen(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, stdin=subprocess.DEVNULL,
                             **run_kwargs)
